@@ -1,0 +1,25 @@
+# Syndicate
+
+Read-only public market data from [Syndicate](https://syndicate.trade) in your assistant: token, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records.
+
+The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.trade/mcp> over Streamable HTTP. It needs no account and no key. The server returns public data only: it cannot trade, place orders, connect a wallet or see your account, and it sees exactly what a signed-out visitor to syndicate.trade sees. Results are information, not investment advice.
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| first-run-tour | A short live demo of what the plugin can show |
+| asset-lookup | Price, chart and stats for one token, stock token or perp |
+| market-screener | Top movers, volume, newest and ending-soon markets, by category |
+| cross-venue-lens | One view of a perp, its Polymarket strike odds and the stock token |
+| prediction-markets | Polymarket events, odds and history |
+| morning-brief | Majors, BTC's week, gainers, losers and the busiest predictions |
+| trader-records | Top traders and a public trader's record, holdings and activity |
+| trader-story | A profile of one public trader's style and recent moves |
+| top-traders-holdings | What the top traders hold in common |
+
+## Support
+
+<https://syndicate.trade/support> · [Privacy](https://syndicate.trade/privacy) · [Terms](https://syndicate.trade/terms)
+
+See [LICENSE](LICENSE): all rights reserved; no license is granted at this time.

@@ -1,0 +1,15 @@
+{
+  "name": "syndicate",
+  "description": "Syndicate's own plugin marketplace: one plugin, the Syndicate market-data skills and MCP server.",
+  "owner": {
+    "name": "Syndicate",
+    "url": "https://syndicate.trade"
+  },
+  "plugins": [
+    {
+      "name": "syndicate",
+      "source": "./",
+      "description": "Read-only Syndicate market data: prices, perps, Polymarket odds, briefs and public trader records."
+    }
+  ]
+}

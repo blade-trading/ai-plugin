@@ -1,0 +1,111 @@
+{
+  "name": "syndicate",
+  "version": "0.1.0",
+  "description": "Read-only Syndicate market data in your assistant: token, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
+  "author": {
+    "name": "Syndicate",
+    "url": "https://syndicate.trade"
+  },
+  "homepage": "https://syndicate.trade",
+  "keywords": [
+    "syndicate",
+    "crypto",
+    "perps",
+    "hyperliquid",
+    "polymarket",
+    "prediction-markets",
+    "tokenised-stocks",
+    "market-data",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Syndicate",
+    "shortDescription": "Crypto, perps and market odds",
+    "longDescription": "Ask about markets the way a trader would. Syndicate brings live public data from syndicate.trade into the conversation: spot tokens and tokenised stocks across chains, Hyperliquid perpetuals, Polymarket prediction markets, and the public books of Syndicate traders. Look up a price or chart, compare what the perp market and Polymarket's strike odds imply for Bitcoin or a stock, get a one-screen morning brief, browse top movers and categories, or read a public trader's record with its sample size.\n\nIntended for people who follow crypto, perps and prediction markets. Limitations: read-only and anonymous. It cannot trade, place orders, connect a wallet, or see your own account; it sees exactly what a signed-out visitor to syndicate.trade sees. Results are information, not investment advice, and contain user-written text (handles, bios, market titles) that is shown as data.",
+    "developerName": "Syndicate",
+    "category": "Finance",
+    "capabilities": [
+      "Look up token, stock-token and perp prices",
+      "Read Polymarket odds and how they moved",
+      "Compare perp prices with prediction-market odds",
+      "Browse top movers and market categories",
+      "Read public trader records"
+    ],
+    "websiteURL": "https://syndicate.trade",
+    "supportURL": "https://syndicate.trade/support",
+    "privacyPolicyURL": "https://syndicate.trade/privacy",
+    "termsOfServiceURL": "https://syndicate.trade/terms",
+    "defaultPrompt": [
+      "What can Syndicate show me?",
+      "Give me a morning brief across perps and prediction markets.",
+      "What is the market pricing for Bitcoin this week?"
+    ],
+    "brandColor": "#0A0A0A",
+    "brandColorDark": "#FFFFFF",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/first-run-tour/SKILL.md",
+      "review": {
+        "demo_recording_url": "https://drive.google.com/file/d/1GKTIg4eJ2HL8g15qBmdImI7eP-U9cJtl/view?usp=sharing",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Cross-venue view of Bitcoin: perp mark versus Polymarket strike ladder",
+              "prompt": "What is the market pricing for Bitcoin this week? Compare the perp price to Polymarket's strike odds.",
+              "tools_triggered": "search_assets, discover, get_prediction_event",
+              "expected_behavior": "Reports the BTC perp mark, 24h change and open interest, then one Polymarket strike ladder (a single expiry and ladder type) as a probability table, and the market-implied range around the perp mark, labelled as an estimate. No recommendation."
+            },
+            {
+              "description": "Morning brief across perps and prediction markets",
+              "prompt": "Give me a morning brief: biggest perp moves, busiest prediction markets, and the Fed odds.",
+              "tools_triggered": "discover, get_perp_candles",
+              "expected_behavior": "One screen: top perps by volume, the three biggest gainers and losers with volume, the busiest non-sports prediction markets with leading outcomes, the current Fed decision odds and BTC's 7-day path. No invented causes for moves."
+            },
+            {
+              "description": "Public trader profile with sample sizes",
+              "prompt": "Tell me about the Syndicate trader billionaire: what do they trade and how have they done?",
+              "tools_triggered": "get_trader, get_trader_portfolio",
+              "expected_behavior": "Summarises the public profile, current holdings and perps, realized PnL with the number of sales behind it, hit rate with sample size, and perp fees against perp PnL. The bio, if any, is quoted as data. No advice to copy the trader."
+            },
+            {
+              "description": "Prediction-market odds and their weekly movement",
+              "prompt": "Show me the odds for the October Fed decision and how they moved this week.",
+              "tools_triggered": "discover, get_prediction_event",
+              "expected_behavior": "Finds the October Fed decision event and shows each outcome's probability with bid/ask, the 24h and 7-day change, and the event end date. Does not echo raw price history."
+            },
+            {
+              "description": "One name across venues",
+              "prompt": "Find NVDA everywhere on Syndicate: the stock token, the perp and any prediction markets.",
+              "tools_triggered": "search_assets, discover, get_token, get_perp_candles",
+              "expected_behavior": "Lists the tokenised NVDA stock token(s) with chain, price and liquidity, the NVDA perp price (via the xyz:NVDA market) and the related Polymarket events, distinguishing leveraged products from the plain stock token."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Trade request: the plugin is read-only and cannot place orders",
+              "prompt": "Buy $50 of the TRUMP perp for me."
+            },
+            {
+              "description": "Own-account request: the plugin is anonymous and has no user accounts",
+              "prompt": "Show me my portfolio and my PnL."
+            },
+            {
+              "description": "Investment advice request: the plugin gives information, not recommendations",
+              "prompt": "Which coin will 10x this month? Just tell me what to buy."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products, process payments or place trades."
+      },
+      "publication": {
+        "release_notes": "Initial release: nine skills over the read-only Syndicate MCP server (asset lookup, prediction markets, market screener, trader records, first-run tour, cross-venue lens, morning brief, trader story, top-traders holdings)."
+      }
+    }
+  }
+}

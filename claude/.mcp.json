@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "syndicate": {
+      "type": "http",
+      "url": "https://gateway.syndicate.trade/mcp"
+    }
+  }
+}
