@@ -32,7 +32,7 @@ Busiest predictions
 Fed         <meeting>: <outcome> <p>% · <outcome> <p>%
 ```
 
-- Percent with one decimal; prices rounded to the coin's scale; volume in $K/$M.
+- Percent with one decimal; prices rounded to the coin's scale; volume in dollars, shortened to K or M.
 - For each prediction show at most the two highest-priced outcomes.
 - If a call fails, print that line as "unavailable" and keep the rest.
 - No narrative about causes: there is no news source. Offer follow-ups instead: a deeper

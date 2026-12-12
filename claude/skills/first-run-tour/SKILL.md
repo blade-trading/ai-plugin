@@ -1,6 +1,6 @@
 ---
 name: first-run-tour
-description: Use when the user is new to Syndicate, installs this plugin, or asks what the Syndicate connector can do. Runs a short live demo (three asset worlds, one live row each, the top traders) and offers next prompts.
+description: Use when the user is new to Syndicate, is trying this plugin for the first time, or asks what the Syndicate connector can do. Runs a short live demo (three asset worlds, one live row each, the top traders) and offers next prompts.
 ---
 
 # First-run tour
@@ -24,7 +24,7 @@ all small; read every number live and never hard-code counts.
 
 ## Output shape
 
-- One line: what Syndicate is here (read-only public market data from syndicate.trade).
+- One line: what Syndicate is here (read-only public market data from Syndicate).
 - "Live right now": counts of tokens and stock tokens, perps, prediction markets.
 - Three bullets, one live example each: the top perp, the busiest prediction market,
   the top trader with their sample size.
