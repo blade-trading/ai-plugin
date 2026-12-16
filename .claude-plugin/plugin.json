@@ -19,7 +19,7 @@
     "market-data",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://syndicate.trade/support",
   "privacyPolicyUrl": "https://syndicate.trade/privacy",
   "termsOfServiceUrl": "https://syndicate.trade/terms"
