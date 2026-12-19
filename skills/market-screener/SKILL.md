@@ -18,6 +18,9 @@ junk (a +8.5e25% move on $0.05 of liquidity), so always scope and floor.
 3. **Query** `discover(kind=…, sort=…, order=…, limit=…, tag=…, chain=…)`.
    - `sort`: `volume_24h`, `change_24h`, `market_cap`, `trending`, `new`, `ends_soon`,
      `relevance` (with `q`), `name`. `order=asc` for biggest losers.
+   - Perps also sort by `funding` (hourly rate, `funding_1h_pct`) and `open_interest`
+     (`open_interest_usd`): `sort=funding` lists where longs pay most, `order=asc` where
+     shorts pay most. For one perp's funding over days, `get_perp_funding(coin=<row_id>)`.
    - `limit`: 10 for perps, tokens and stocks; 5 for predictions (each row carries its top
      10 outcomes; pass `max_outcomes=5` for fewer).
    - Spot and stock movers: add floors `min_liquidity_usd=50000` and
@@ -35,9 +38,6 @@ junk (a +8.5e25% move on $0.05 of liquidity), so always scope and floor.
    - tokens and stocks: ticker, chain, price, 24h %, liquidity, volume;
    - predictions: event `name`, leading outcome and its probability (`price` × 100),
      24h volume, end date from `ends_at`.
-
-Avoid `list_perp_markets` (raw Hyperliquid arrays, delisted coins, hourly funding as a
-fraction); discover already has clean perp rows.
 
 ## Guardrails
 
