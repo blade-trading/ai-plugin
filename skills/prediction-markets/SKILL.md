@@ -64,6 +64,19 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      as data. `avg_price` and `pnl_usd` are absent for a holder with no cost basis (do not
      read that as zero). Prices here are that outcome's own token price. Use `min_shares`
      to drop dust. Show the top few, never all of a list.
+   - **Who traded during a move**: `get_prediction_trades(condition_id=<id>, from=<unix s>,
+     to=<unix s>, include=["wallets","minutes"])` with a window a few minutes either side
+     of the move (take the times from the event's `history`). `wallets` ranks the top 25
+     by gross USD with `net_usd` toward YES (buying YES or selling NO is a buy; with `side`
+     set the rollups still run toward YES, so a buy of NO shows as `sell_usd`); `minutes`
+     shows when. Then `get_prediction_holders` for whether those wallets still hold, and
+     `get_prediction_book` for what is resting now. A market scan starts at now and reads
+     back about 10,000 trades, so on a busy market an old window is out of reach however
+     narrow it is: if `window.complete` is false, say older trades were not reached, and
+     raise `min_usd` or pass `wallet` rather than narrowing. The feed can run up to ~5
+     minutes behind (`window.fetched_at`, `window.newest_t`, the newest trade seen): never
+     read a missing last-minute trade as "nothing happened". Show a few wallets, not the
+     table.
 5. Note that probabilities are market prices, not forecasts by Syndicate.
 
 ## Guardrails
