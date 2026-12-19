@@ -18,8 +18,8 @@ junk (a +8.5e25% move on $0.05 of liquidity), so always scope and floor.
 3. **Query** `discover(kind=…, sort=…, order=…, limit=…, tag=…, chain=…)`.
    - `sort`: `volume_24h`, `change_24h`, `market_cap`, `trending`, `new`, `ends_soon`,
      `relevance` (with `q`), `name`. `order=asc` for biggest losers.
-   - `limit`: 10 for perps, tokens and stocks; 5 for predictions (each row carries every
-     outcome; pass `max_outcomes=5`).
+   - `limit`: 10 for perps, tokens and stocks; 5 for predictions (each row carries its top
+     10 outcomes; pass `max_outcomes=5` for fewer).
    - Spot and stock movers: add floors `min_liquidity_usd=50000` and
      `min_volume_24h_usd=10000`; the server drops rows below them, and rows missing the
      figure. For perps `min_liquidity_usd` floors open interest.

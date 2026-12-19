@@ -14,7 +14,9 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      Category ("Fed", "elections"): `discover(kind=prediction, tag=<slug>, sort=volume_24h,
      limit=3)`; get slugs from `discover_categories()` if unsure (e.g. `fed-rates`,
      `politics`, `crypto`). Rows carry `name`, `slug`, `ends_at` (unix s), `tags` and
-     every outcome with `price`; pass `max_outcomes=5` to keep only the top 5 by `price`.
+     the top 10 outcomes with `price` (`max_outcomes`, 1-50, sets how many). A sports
+     game's moneyline comes first; its `outcome_names` say whose `price` it is (YES side
+     first: `["Bears","Bills"]` at 0.38 is the Bears at 38%).
    - Or `search_assets(q=<topic>)`: `markets[].event_slug` is a valid event key.
    - Several plausible events (e.g. this month's vs next month's meeting): pick the nearest
      unexpired `ends_at` the user's wording fits; mention the other in one line.
@@ -30,13 +32,23 @@ Goal: one event's outcomes as a clean probability table, with movement only when
    - At most 8 outcomes carry `history` per call: the likeliest, with the keyed one always
      among them (sports events: the match winner only). The rest have `history: []` and
      `history_omitted` (`not_charted` past the cap, `read_failed` on an upstream error).
-     For the rest, call again keyed by a `not_charted` outcome's `condition_id` (or market
-     slug) and merge. `history: []` with no `history_omitted` is
-     a genuinely empty series. `closed: true` marks a settled outcome: its `price` is the
+     For one of those, `get_prediction_market(condition_id=<id>, interval=1w)` returns that
+     market alone with its history. `history: []` with no `history_omitted` is
+     a genuinely empty series.
+   - Sports games list hundreds of markets (an NFL game ~560). The answer keeps 40: the
+     moneyline, charted and keyed outcomes, then the busiest by 24h volume.
+     `outcomes_omitted.market_types` counts the rest by kind; list one kind with
+     `get_prediction_event(key=<key>, market_type=spreads)`. Each sports outcome has
+     `market_type`, `line` and `outcome_names` (YES side first): name the side, never just
+     the label ("Bears 37.5%", not "Bears vs. Bills 0.375"). `closed: true` marks a settled outcome: its `price` is the
      final 0 or 1, not a live quote; skip it from live odds. `history[].t` is unix
      seconds; `ends_at_ms` and other `_ms` fields are milliseconds.
    - Avoid `6h`: 1-minute buckets, the densest window. If a read fails as too large,
      retry once with `interval=1h` or `interval=1m`.
+   - **One market only** (a `condition_id` from discover or an earlier read):
+     `get_prediction_market(condition_id=<id>, interval=1d)` returns its `question`,
+     `outcomes` (`name` and `price` per side), bid/ask, volume, liquidity, `ends_at_ms`,
+     `closed` and `history`, without loading the event.
    - `include_no_history` defaults to false; leave it. `true` adds the binary NO mirror
      (`1 - p` of `history`). Never echo either array.
 3. **Shape the answer.** Title, end date, then a table:

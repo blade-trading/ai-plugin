@@ -15,9 +15,10 @@ all small; read every number live and never hard-code counts.
 2. `discover(kind=perp, sort=volume_24h, limit=3)`: the busiest perps. Show ticker,
    `stats.price_usd`, `change_24h_pct` (already percent), `volume_24h_usd`.
 3. `discover(kind=prediction, sort=volume_24h, limit=1)`: the busiest prediction
-   market (one row; these rows carry every outcome). Show its `name` and the two
+   market (one row with its top 10 outcomes). Show its `name` and the two
    highest-priced outcomes as percents (`price` × 100). If `tags` contains `sports`,
-   say so.
+   say so: its first outcome is the moneyline, and its `price` is the chance of
+   `outcome_names[0]` (the team named first).
 4. `list_traders(limit=3, min_sales=5)`: rows are `items`; the handle is
    `actor.handle`. Show that, `realized_usd` and `sales`. Label it "public Syndicate
    traders, last 30 days" (the default window).
