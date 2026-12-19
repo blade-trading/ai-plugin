@@ -9,7 +9,7 @@ The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.tr
 | Skill | What it does |
 | --- | --- |
 | first-run-tour | A short live demo of what the plugin can show |
-| asset-lookup | Price, chart and stats for one token, stock token or perp |
+| asset-lookup | Price, chart and stats for one token, stock token or perp, and a perp's order book depth |
 | market-screener | Top movers, volume, newest and ending-soon markets, by category |
 | cross-venue-lens | One view of a perp, its Polymarket strike odds and the stock token |
 | prediction-markets | Polymarket events, odds, history, order book depth, top holders and who traded a window |

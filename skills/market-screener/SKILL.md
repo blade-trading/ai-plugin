@@ -39,6 +39,10 @@ junk (a +8.5e25% move on $0.05 of liquidity), so always scope and floor.
    - predictions: event `name`, leading outcome and its probability (`price` × 100),
      24h volume, end date from `ends_at`.
 
+Perp liquidity past open interest, only when asked ("which are tradeable", "how thin"):
+`get_perp_book(coin=<row id>, depth=5)` for at most the top 3 rows; add `spread_bps` and
+the 1% `depth_usd` per side as columns. It is a live read, seconds old.
+
 ## Guardrails
 
 - Read-only: the Syndicate server serves public data only. It cannot trade, place orders,

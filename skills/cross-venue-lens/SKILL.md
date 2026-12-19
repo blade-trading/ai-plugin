@@ -16,7 +16,9 @@ ladder into a market-implied range around the perp mark.
 2. **Perp anchor.** `discover(kind=perp, q=<ticker>, limit=3)`: `stats.price_usd` (mark),
    `change_24h_pct`, `open_interest_usd`, `volume_24h_usd`, `funding_1h_pct`. Stock
    perps have a row too (`XYZ-NVDA-PERP`, ticker NVDA); for candles use
-   `get_perp_candles(coin=xyz:<TICKER>, interval=1d)`.
+   `get_perp_candles(coin=xyz:<TICKER>, interval=1d)`. When the user asks how liquid
+   the perp is, add `get_perp_book(coin=<COIN>, depth=5)` and quote `spread_bps` and the
+   1% `depth_usd` per side.
 3. **Prediction ladders.** `discover(kind=prediction, q=<name>, sort=volume_24h, limit=3)`
    (rows are heavy; keep `limit` at 3). Choose **one** ladder:
    - Type "above X on <date>" (each outcome = P(price > X at expiry)) is preferred.

@@ -1,6 +1,6 @@
 ---
 name: asset-lookup
-description: Use when the user asks for the price, chart, liquidity or details of a named coin, token, tokenised stock or perp on Syndicate (for example "price of HYPE", "chart NVDA", "is TRUMP liquid"). Resolves an ambiguous name to the right venue and chain first, then reads price, stats and candles.
+description: Use when the user asks for the price, chart, liquidity or details of a named coin, token, tokenised stock or perp on Syndicate (for example "price of HYPE", "chart NVDA", "is TRUMP liquid", "how deep is the BTC perp book"). Resolves an ambiguous name to the right venue and chain first, then reads price, stats, candles and, for perps, the order book.
 ---
 
 # Asset lookup
@@ -39,6 +39,11 @@ first string match.
      (`ticker` NVDA, with `funding_1h_pct`).
    - Funding over time: `get_perp_funding(coin=BTC-PERP)` (last 7 days of hourly rates in
      percent, with `mean_1h_pct`).
+   - Liquidity and slippage ("is it liquid", "how much would move it 1%"):
+     `get_perp_book(coin=BTC-PERP, depth=10)`, same ids as candles. Report `spread_bps`
+     and `depth_usd`: per side, the USD resting within 0.1%, 0.5% and 1% of mid, about
+     the most a market order fills before moving the price that far. Say the read is
+     seconds old. A null band is unknown, not zero.
 4. **Answer** in 3-6 lines: instrument (ticker, kind, chain or venue), price, 24h change,
    liquidity or open interest, 24h volume, and one line on the chart if requested. Round
    long decimal strings. Add a link-free note of which instrument you chose when there
@@ -50,7 +55,7 @@ first string match.
   (`price_usd`, `reserve_usd`) and say detailed stats are unavailable; do not retry in a
   loop.
 - `get_perp_candles` 404 on a coin: pass the `row_id` discover or search gave; otherwise
-  report the market as not found.
+  report the market as not found. The same goes for a `get_perp_book` 404.
 - Ids, chain slugs and units: [references/chains.md](references/chains.md).
 
 ## Guardrails
