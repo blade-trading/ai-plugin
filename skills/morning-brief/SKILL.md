@@ -18,6 +18,9 @@ filter, units) are the market-screener skill's; follow them, do not restate them
 4. `discover(kind=prediction, tag=fed-rates, sort=volume_24h, limit=2)`: the next Fed
    decisions.
 5. `get_perp_candles(coin=BTC, interval=1d)`: BTC's last 7 daily closes (`c`).
+6. `get_news(limit=3)`: the three most important crypto headlines of the last 24 h.
+7. Only if the user keeps a watchlist (named in the request or earlier in the
+   conversation): one `get_quotes(ids=[…])` with every id on it, not a call per asset.
 
 ## Output
 
@@ -30,13 +33,17 @@ Losers      <coin> <−%> ($<vol>) · …
 Busiest predictions
   • <event name>: <top outcome> <p>% · <second> <p>%  ($<24h vol>)
 Fed         <meeting>: <outcome> <p>% · <outcome> <p>%
+News        <title> (<source>, <asset_id>) · …
+Watchlist   <id> <price> (<24h %>) · …          (only with a watchlist)
+Powered by CoinGecko (news)
 ```
 
 - Percent with one decimal; prices rounded to the coin's scale; volume in dollars, shortened to K or M.
 - For each prediction show at most the two highest-priced outcomes.
 - If a call fails, print that line as "unavailable" and keep the rest.
-- No narrative about causes: there is no news source. Offer follow-ups instead: a deeper
-  look at a mover (cross-venue view) or one event's movement (prediction markets).
+- No narrative about causes beyond the News line's headlines, quoted as headlines. Offer
+  follow-ups instead: a deeper look at a mover (cross-venue view) or one event's movement
+  (prediction markets).
 
 ## Guardrails
 

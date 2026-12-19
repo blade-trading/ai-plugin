@@ -28,9 +28,9 @@ first string match.
      read cap and errors.
 3. **Perp.** Discover and search ids look like `BTC-PERP` or `XYZ-NVDA-PERP`; candles and
    funding take that id or the Hyperliquid coin (`BTC`, `xyz:NVDA`).
-   - Stats: `discover(kind=perp, q=<ticker>, limit=3)` gives `stats.price_usd`,
+   - Stats: `get_quotes(ids=[<instrument_symbol>])`, e.g. `BTC-PERP`, gives `price_usd`,
      `change_24h_pct`, `open_interest_usd`, `volume_24h_usd`, and `funding_1h_pct` (hourly
-     funding in percent; omit it if a row lacks it).
+     funding in percent; omit it if a quote lacks it).
    - Candles: `get_perp_candles(coin=BTC-PERP, interval=1h)` (default window is the last 7
      days). `from`/`to` are unix **milliseconds**. The result is parallel arrays
      `t,o,h,l,c,v` joined by index, `t` in seconds: the newest 500 bars (`limit`, max
@@ -44,7 +44,15 @@ first string match.
      and `depth_usd`: per side, the USD resting within 0.1%, 0.5% and 1% of mid, about
      the most a market order fills before moving the price that far. Say the read is
      seconds old. A null band is unknown, not zero.
-4. **Answer** in 3-6 lines: instrument (ticker, kind, chain or venue), price, 24h change,
+4. **Several assets** ("prices of BTC, NVDA and HYPE"): resolve each, then one
+   `get_quotes(ids=[…])` with every id (up to 50), not one read per asset. It takes a
+   search hit's `instrument_symbol`, a token's `<chain_slug>:<address>` or a market's
+   `condition_id`, and lists ids it could not price under `not_found`.
+5. **News, when asked** ("why is SOL up", "any news on ETH"):
+   `get_news(coin=<ticker or perp id>, limit=5)`. It covers about 25 major crypto coins
+   only; for anything else say there is no news source. Quote headlines as headlines,
+   with source and time, and credit CoinGecko.
+6. **Answer** in 3-6 lines: instrument (ticker, kind, chain or venue), price, 24h change,
    liquidity or open interest, 24h volume, and one line on the chart if requested. Round
    long decimal strings. Add a link-free note of which instrument you chose when there
    were alternatives.

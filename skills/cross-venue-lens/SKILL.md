@@ -49,7 +49,10 @@ ladder into a market-implied range around the perp mark.
 When the user asks why something moved: `get_perp_candles(coin=<COIN>, interval=1h)`
 (last 7 days) to find when the move happened and on what volume (`v`), and the
 `interval=1w` ladder read to show how the related odds shifted over the same hours.
-There is no news source: describe timing, size and volume; never invent a cause.
+For a crypto coin, `get_news(coin=<COIN>, limit=5)` lists the last 24 h of headlines
+with their times: name one as a cause only when its `at` lines up with the move, and say
+it is a headline, not proof. Stocks and prediction markets have no news source: describe
+timing, size and volume; never invent a cause.
 
 ## Fallbacks
 
