@@ -28,6 +28,14 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      One `1w` read (30-minute buckets) covers both horizons: current `price` minus the
      `history[].p` nearest 24h ago and 7d ago. A 30-outcome ladder at `1w` is on the
      order of 80 KB.
+   - At most 8 outcomes carry `history` per call: the likeliest, with the keyed one always
+     among them (sports events: the match winner only). The rest have `history: []` and
+     `history_omitted` (`not_charted` past the cap, `read_failed` on an upstream error).
+     For the rest, call again keyed by a `not_charted` outcome's `condition_id` (or market
+     slug) and merge. `history: []` with no `history_omitted` is
+     a genuinely empty series. `closed: true` marks a settled outcome: its `price` is the
+     final 0 or 1, not a live quote; skip it from live odds. `history[].t` is unix
+     seconds; `ends_at_ms` and other `_ms` fields are milliseconds.
    - Avoid `6h`: 1-minute buckets, the densest window. If a read fails as too large,
      retry once with `interval=1h` or `interval=1m`.
    - `include_no_history=false` drops the binary YES mirror (`no_history`) once that
