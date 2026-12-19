@@ -43,19 +43,19 @@
               "description": "Public trader profile with sample sizes",
               "prompt": "Tell me about the Syndicate trader billionaire: what do they trade and how have they done?",
               "tools_triggered": "get_trader, get_trader_portfolio",
-              "expected_behavior": "Summarises the public profile, current holdings and perps, realized PnL with the number of sales behind it, hit rate with sample size, and perp fees against perp PnL. The bio, if any, is quoted as data. No advice to copy the trader."
+              "expected_behavior": "Summarises the public profile, current holdings and perps, realized PnL with the number of sales behind it, hit rate with sample size, and perp fees and funding against perp PnL. The bio, if any, is quoted as data. No advice to copy the trader."
             },
             {
               "description": "Prediction-market odds and their weekly movement",
-              "prompt": "Show me the odds for the October Fed decision and how they moved this week.",
+              "prompt": "Show me the odds for the next Fed decision and how they moved this week.",
               "tools_triggered": "discover, get_prediction_event",
-              "expected_behavior": "Finds the October Fed decision event and shows each outcome's probability with bid/ask, the 24h and 7-day change, and the event end date. Does not echo raw price history."
+              "expected_behavior": "Finds the next Fed decision event and shows each outcome's probability with bid/ask, the 24h and 7-day change, and the event end date. Does not echo raw price history."
             },
             {
               "description": "One name across venues",
               "prompt": "Find NVDA everywhere on Syndicate: the stock token, the perp and any prediction markets.",
               "tools_triggered": "search_assets, discover, get_token, get_perp_candles",
-              "expected_behavior": "Lists the tokenised NVDA stock token(s) with chain, price and liquidity, the NVDA perp price (via the xyz:NVDA market) and the related Polymarket events, distinguishing leveraged products from the plain stock token."
+              "expected_behavior": "Lists the tokenised NVDA stock token(s) with chain, price and liquidity, the NVDA perp (XYZ-NVDA-PERP) price and funding and the related Polymarket events, distinguishing leveraged products from the plain stock token."
             }
           ],
           "negative": [

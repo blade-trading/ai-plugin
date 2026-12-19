@@ -10,13 +10,13 @@ ladder into a market-implied range around the perp mark.
 
 ## Workflow
 
-1. **Resolve the name.** `search_assets(q=<name>, limit=10)`: note `perps` (perp ids are
+1. **Resolve the name.** `search_assets(q=<name>, limit=10)`: note `perps` (`instrument_symbol` is
    `BTC-PERP`; the coin is `BTC`), `tokens` (stock tokens, chain + address) and
    `markets[].event_slug`.
 2. **Perp anchor.** `discover(kind=perp, q=<ticker>, limit=3)`: `stats.price_usd` (mark),
-   `change_24h_pct`, `open_interest_usd`, `volume_24h_usd`. Stocks have no discover perp
-   row today: read `get_perp_candles(coin=xyz:<TICKER>, interval=1d)` and use the last
-   close `c` as the perp price.
+   `change_24h_pct`, `open_interest_usd`, `volume_24h_usd`, `funding_1h_pct`. Stock
+   perps have a row too (`XYZ-NVDA-PERP`, ticker NVDA); for candles use
+   `get_perp_candles(coin=xyz:<TICKER>, interval=1d)`.
 3. **Prediction ladders.** `discover(kind=prediction, q=<name>, sort=volume_24h, limit=3)`
    (rows are heavy; keep `limit` at 3). Choose **one** ladder:
    - Type "above X on <date>" (each outcome = P(price > X at expiry)) is preferred.
@@ -24,10 +24,10 @@ ladder into a market-implied range around the perp mark.
      cannot be differenced into a distribution: describe them separately if used.
    - The nearest unexpired `ends_at` that matches the user's horizon ("this week" = the
      soonest expiry within 7 days).
-4. **Read the ladder.** `get_prediction_event(key=<slug>, interval=1h, include_no_history=false)`
-   for a snapshot; `get_prediction_event(key=<slug>, interval=1w, include_no_history=false)`
-   if the user asks how the odds moved. `include_no_history=false` is ignored until that
-   server option ships. Labels are strikes ("82,000", "$230"): strip `$` and `,` before
+4. **Read the ladder.** `get_prediction_event(key=<slug>, interval=1h)`
+   for a snapshot; `get_prediction_event(key=<slug>, interval=1w)` if the user asks how
+   the odds moved. Leave `include_no_history` at its default (false): the NO series is
+   always `1 - p` and only doubles the answer. Labels are strikes ("82,000", "$230"): strip `$` and `,` before
    sorting numerically.
 5. **Build the implied range** (above-ladders only), sorted by strike:
    - P(between A and B) = P(>A) − P(>B). Skip outcomes with no price.
@@ -53,8 +53,8 @@ There is no news source: describe timing, size and volume; never invent a cause.
 
 - No ladder for the name: give the perp and token legs and say no prediction market
   matched.
-- A token read fails (Solana reads can 502 today): keep the other legs.
-- A `1w` ladder read too large: retry once with `get_prediction_event(key=<slug>, interval=1h, include_no_history=false)`.
+- A token read fails: keep the other legs.
+- A `1w` ladder read too large: retry once with `get_prediction_event(key=<slug>, interval=1h)`.
 
 ## Guardrails
 

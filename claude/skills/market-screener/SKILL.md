@@ -19,11 +19,10 @@ junk (a +8.5e25% move on $0.05 of liquidity), so always scope and floor.
    - `sort`: `volume_24h`, `change_24h`, `market_cap`, `trending`, `new`, `ends_soon`,
      `relevance` (with `q`), `name`. `order=asc` for biggest losers.
    - `limit`: 10 for perps, tokens and stocks; 5 for predictions (each row carries every
-     outcome; pass `max_outcomes=5` once deployed).
+     outcome; pass `max_outcomes=5`).
    - Spot and stock movers: add floors `min_liquidity_usd=50000` and
-     `min_volume_24h_usd=10000`. The server ignores unknown params today, so also drop
-     rows below those floors yourself (`stats.liquidity_usd`, `stats.volume_24h_usd`) and
-     ask for `limit=25` to have rows left after filtering.
+     `min_volume_24h_usd=10000`; the server drops rows below them, and rows missing the
+     figure. For perps `min_liquidity_usd` floors open interest.
    - Predictions: drop rows whose `tags` contain `sports` unless the user asked for sports.
 4. **Facets and paging.** `facets` count every match of the **current filters** (kind,
    tag, chain, `q`), not the unfiltered catalog and not only this page of rows. Quote
@@ -31,7 +30,7 @@ junk (a +8.5e25% move on $0.05 of liquidity), so always scope and floor.
    `cursor=<next_cursor>` and the same filters. If `degraded` is non-empty, say which
    source is missing.
 5. **Answer** as a table, one row per market:
-   - perps: ticker (from `row_id`, drop `-PERP`), price, 24h % (`change_24h_pct` is
+   - perps: `ticker`, price, 24h % (`change_24h_pct` is
      already percent), volume, open interest, funding/h when `funding_1h_pct` is present;
    - tokens and stocks: ticker, chain, price, 24h %, liquidity, volume;
    - predictions: event `name`, leading outcome and its probability (`price` × 100),

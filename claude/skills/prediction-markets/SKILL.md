@@ -14,17 +14,16 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      Category ("Fed", "elections"): `discover(kind=prediction, tag=<slug>, sort=volume_24h,
      limit=3)`; get slugs from `discover_categories()` if unsure (e.g. `fed-rates`,
      `politics`, `crypto`). Rows carry `name`, `slug`, `ends_at` (unix s), `tags` and
-     every outcome with `price`; pass `max_outcomes=5` to trim them once deployed, and
-     otherwise read only the top 5 outcomes by `price`.
+     every outcome with `price`; pass `max_outcomes=5` to keep only the top 5 by `price`.
    - Or `search_assets(q=<topic>)`: `markets[].event_slug` is a valid event key.
-   - Several plausible events (e.g. October vs December meeting): pick the nearest
+   - Several plausible events (e.g. this month's vs next month's meeting): pick the nearest
      unexpired `ends_at` the user's wording fits; mention the other in one line.
-2. **Read it.** `get_prediction_event(key=<event slug | event id | market slug | condition_id>, interval=1d, include_no_history=false)`.
+2. **Read it.** `get_prediction_event(key=<event slug | event id | market slug | condition_id>, interval=1d)`.
    `interval` is a **look-back window** (`1h`, `6h`, `1d`, `1w`, `1m`, `max`), not a bar
    size. The server default is `1d` (5-minute buckets).
-   - Current odds only: `get_prediction_event(key=<key>, interval=1h, include_no_history=false)`
+   - Current odds only: `get_prediction_event(key=<key>, interval=1h)`
      (1-minute buckets over one hour, the small read).
-   - "How did it move" over a week: `get_prediction_event(key=<key>, interval=1w, include_no_history=false)`.
+   - "How did it move" over a week: `get_prediction_event(key=<key>, interval=1w)`.
      One `1w` read (30-minute buckets) covers both horizons: current `price` minus the
      `history[].p` nearest 24h ago and 7d ago. A 30-outcome ladder at `1w` is on the
      order of 80 KB.
@@ -38,8 +37,8 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      seconds; `ends_at_ms` and other `_ms` fields are milliseconds.
    - Avoid `6h`: 1-minute buckets, the densest window. If a read fails as too large,
      retry once with `interval=1h` or `interval=1m`.
-   - `include_no_history=false` drops the binary YES mirror (`no_history`) once that
-     option is deployed. Until then the server ignores it. Never echo either array.
+   - `include_no_history` defaults to false; leave it. `true` adds the binary NO mirror
+     (`1 - p` of `history`). Never echo either array.
 3. **Shape the answer.** Title, end date, then a table:
 
    | Outcome | Prob | Bid / Ask | 24h | 7d |

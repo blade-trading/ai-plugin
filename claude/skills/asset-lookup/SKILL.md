@@ -24,19 +24,20 @@ first string match.
      `stats.activity.price_change_24h` (a fraction) and `stats.windows` (5M/1H/4H/1D).
    - Chart only when asked: `get_token_candles(chain=…, address=…, tf=60, from=<now-86400>)`
      for a day, `tf=1D, from=<now-30*86400>` for a month. Always pass `tf` and `from`
-     (unix **seconds**); with no window `tf=60` returns 1,440 bars.
-3. **Perp.** Discover and search ids look like `BTC-PERP`; candles want the bare coin.
+     (unix **seconds**); with no window the default (1-minute bars) is over the 256 KiB
+     read cap and errors.
+3. **Perp.** Discover and search ids look like `BTC-PERP`; candles take the bare coin
+   (`BTC`); `BTC-PERP` also works there.
    - Stats: `discover(kind=perp, q=<ticker>, limit=3)` gives `stats.price_usd`,
      `change_24h_pct`, `open_interest_usd`, `volume_24h_usd`, and `funding_1h_pct` (hourly
-     funding in percent) once deployed; if the field is absent, omit funding.
+     funding in percent; omit it if a row lacks it).
    - Candles: `get_perp_candles(coin=BTC, interval=1h)` (default window is the last 7
      days). `from`/`to` are unix **milliseconds**. The result is parallel arrays
      `t,o,h,l,c,v` joined by index, `t` in seconds.
-   - Stock and commodity perps (HIP-3) are not in search or discover today but work with a
-     dex prefix: `get_perp_candles(coin=xyz:NVDA, interval=1d)`. Try `xyz:<TICKER>` when
-     the user asks for a stock perp and discover has no row; say the price comes from
-     candles only.
-   - Avoid `list_perp_markets`: it is ~150 KB of raw Hyperliquid arrays.
+   - Stock and commodity perps (HIP-3) are in search and discover as `XYZ-NVDA-PERP`
+     (`ticker` NVDA, with `funding_1h_pct`). Their candles take the dex-prefixed coin:
+     `get_perp_candles(coin=xyz:NVDA, interval=1d)`, not `XYZ-NVDA-PERP`, which is a 404.
+   - Avoid `list_perp_markets`: it is ~200 KB of raw Hyperliquid arrays.
 4. **Answer** in 3-6 lines: instrument (ticker, kind, chain or venue), price, 24h change,
    liquidity or open interest, 24h volume, and one line on the chart if requested. Round
    long decimal strings. Add a link-free note of which instrument you chose when there
@@ -44,11 +45,11 @@ first string match.
 
 ## Failure handling
 
-- Solana token reads may answer `502 candles upstream error` until a server fix ships.
-  Report the discover/search price (`price_usd`, `reserve_usd`) and say detailed stats
-  are temporarily unavailable; do not retry in a loop.
-- `get_perp_candles` 502/404 on a coin: check you passed the bare coin (`BTC`, not
-  `BTC-PERP`), then report the market as not found.
+- A token read that errors (a 502 from upstream): report the discover/search price
+  (`price_usd`, `reserve_usd`) and say detailed stats are unavailable; do not retry in a
+  loop.
+- `get_perp_candles` 404 on a coin: for a stock or commodity perp use `xyz:<TICKER>`, for
+  a native perp the bare coin (`BTC`); otherwise report the market as not found.
 - Ids, chain slugs and units: [references/chains.md](references/chains.md).
 
 ## Guardrails

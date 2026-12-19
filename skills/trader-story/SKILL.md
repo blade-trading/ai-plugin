@@ -13,9 +13,10 @@ its sample size.
 1. `get_trader(handle=<handle>)` (`@` is fine). "Not found, or not public" → say the
    profile is private, followers-only or missing, and stop.
 2. `get_trader_portfolio(handle=<handle>, limit=10,
-   include=holdings,perps,closed,perp_summary,realized_history)`. If `include` is
-   ignored (response 50-200 KB), read only those sections plus the scalar totals; skip
-   `activity` and `balance_history`.
+   include=holdings,perps,closed,realized_history)`. The scalar totals
+   (`realized_total_usd`, `best_realized_usd`, `worst_realized_usd`, `perp_summary`) come
+   back whatever `include` says; leaving `activity` and `balance_history` out keeps the
+   answer to tens of KB instead of 400 KB or more.
 3. For the record numbers, find `items[].actor.handle` in
    `list_traders(window=30d, min_sales=1, limit=50)`: `sales`, `hit_rate`, `return_pct`,
    `rank`. Missing from that page means outside the top 50 at that floor, not zero sales.
@@ -30,10 +31,10 @@ its sample size.
 - **What they trade**: classify from holdings and perps: tokenised stocks, memecoins,
   majors, perps (side, leverage if shown), prediction markets (`polymarket:` keys).
 - **Record**: realized PnL (`realized_total_usd`) with `sales` behind it; hit rate *with*
-  sample size ("9 of 11 sales"); best realized (max `closed[].realized_usd`) and worst
+  sample size ("9 of 11 sales"); best realized (`best_realized_usd`) and worst
   (`worst_realized_usd`); `realized_history` trend if it has more than 3 points.
-- **Perps**: `perp_summary.realized_usd` against `fees_usd` and `funding_usd` (fees
-  eating PnL is a story; say it neutrally).
+- **Perps**: `perp_summary.realized_usd` against its `fees_usd` and `funding_usd`, and
+  `net_usd` (fees eating PnL is a story; say it neutrally). Any of them can be null.
 - **Now**: open holdings with unrealized PnL.
 - Fewer than 10 sales: say the record is too short to read much into.
 - Numbers as given; balance and cash may not reconcile, do not recompute.

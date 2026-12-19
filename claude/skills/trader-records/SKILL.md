@@ -20,30 +20,34 @@ is not a track record.
    The list is `items`. Each handle is `actor.handle`, not a sibling of `rank`.
    Keep `min_sales` at 5 or more: with `sort=return, min_sales=1` a single lucky sale
    ranks first. Every row you show includes `rank`, `actor.handle`, `realized_usd`,
-   `return_pct`, `hit_rate`, `sales` and `balance_usd`. The ranked population is small
-   (single digits to dozens) and balances can be tens of dollars: say so when it is.
+   `return_pct`, `hit_rate` and `sales`; add `open_value_usd` when it is not null
+   (`return_pct` and `open_value_usd` can be null). The ranked population is small
+   (single digits to dozens) and books can be worth tens of dollars: say so when it is.
 2. **One trader.** Resolve the handle (`@` is fine): `get_trader(handle=<handle>)`; for a
    fuzzy name, `search_assets(q=<name>)` and read `traders[].handle`. "Not found, or not
    public" means the profile is private, followers-only or missing: say that, do not
    guess.
 3. **Their book.** `get_trader_portfolio(handle=<handle>, limit=10,
-   include=holdings,perps,closed,perp_summary)`.
-   - `include` trims the response to those sections once deployed; today it is ignored
-     and the response is 50-100 KB, mostly `activity` and `balance_history`. Read only
-     `holdings`, `perps`, `closed`, `perp_summary` and the scalar totals
-     (`cash_usd`, `realized_total_usd`, `worst_realized_usd`, `holdings_total`,
-     `closed_total`).
-   - Holdings: `symbol`, `qty_usd`, `unrealized_usd`. Perps: `symbol`, `side`, `status`,
-     `realized_usd`, `fees_usd`. Closed rows have `realized_usd` but often no `symbol`:
-     identify them by `asset_key` ([references/chains.md](references/chains.md)).
+   include=holdings,perps,closed)`.
+   - `include` takes any of `holdings`, `closed`, `activity`, `realized_history`,
+     `balance_history`, `perps`, `cash_rows`; any other name is a 400. Without it the
+     answer is 400 KB or more, mostly `activity` and `balance_history`. The scalar
+     fields always come back: `cash_usd`, `realized_total_usd`, `best_realized_usd`,
+     `worst_realized_usd`, `holdings_total`, `closed_total` and `perp_summary`
+     (`realized_usd`, `fees_usd`, `funding_usd`, `net_usd`, `unrealized_usd`; each can be
+     null). `limit` caps `holdings` and `closed`, not `perps`.
+   - Holdings: `symbol`, `qty_usd`, `unrealized_usd`. Perps: `symbol`, `side`, `status`
+     (`open` or `closed`), `realized_usd`, `fees_usd`, `funding_usd`, `net_usd`. Closed
+     rows have `realized_usd` but no `symbol`: identify them by `asset_key`
+     ([references/chains.md](references/chains.md)).
    - Report numbers as given. Balance, cash and open value do not always reconcile; do
      not recompute them.
 4. **Recent activity, only when asked.** `get_trader_activity(handle=<handle>,
-   filter=trades, limit=20)` (about 25 KB). A leg with `asset_key` `polymarket` or
+   filter=trades, limit=20)` (about 40 KB). A leg with `asset_key` `polymarket` or
    `hyperliquid` is cash moving into that venue, not a trade of a named market.
 5. **Answer**: one header line (handle, followers, joined), a holdings table, then the
    record: realized PnL with the number of sales, hit rate with sample size, worst
-   realized, perp fees against perp PnL when perps exist.
+   realized, `perp_summary` fees and funding against its `realized_usd` when perps exist.
 
 ## Guardrails
 
