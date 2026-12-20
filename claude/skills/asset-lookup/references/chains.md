@@ -38,7 +38,7 @@ token chain.
 | Field | Unit |
 | --- | --- |
 | discover `stats.change_24h_pct` | percent (`1.06` = +1.06%) |
-| `get_token` `stats.activity.price_change_24h`, `stats.windows[].change` | fraction (`-0.0316` = -3.16%) |
+| `get_token` `stats.activity.price_change_24h`, the `change` of each `windows` entry in `stats` | fraction (`-0.0316` = -3.16%) |
 | `list_traders` `return_pct`, `hit_rate` | percent, as strings |
 | prediction outcome `price`, `best_bid`, `best_ask`, `history[].p` | YES probability 0..1 |
 | USD amounts as long decimal strings | exact; round for display (2 dp, or 3 significant digits for small prices) |

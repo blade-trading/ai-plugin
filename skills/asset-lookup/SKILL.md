@@ -21,7 +21,7 @@ first string match.
      line each and ask which one.
 2. **Spot token or stock token.** `get_token(chain=<chain_slug>, address=<address>)`.
    - Report `token.mark`, `token.liquidity_usd`, `stats.activity.volume_24h_usd`,
-     `stats.activity.price_change_24h` (a fraction) and `stats.windows` (5M/1H/4H/1D).
+     `stats.activity.price_change_24h` (a fraction) and the `windows` list in `stats` (5M/1H/4H/1D).
    - Chart only when asked: `get_token_candles(chain=…, address=…, tf=60, from=<now-86400>)`
      for a day, `tf=1D, from=<now-30*86400>` for a month (`from`/`to` unix **seconds**).
      The answer is the newest 500 bars (`limit`, max 1000); `next_to` pages back.
