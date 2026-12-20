@@ -1,6 +1,6 @@
 {
   "name": "syndicate",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Read-only Syndicate market data in your assistant: token, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
   "author": {
     "name": "Syndicate",
