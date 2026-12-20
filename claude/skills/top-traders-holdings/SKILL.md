@@ -42,8 +42,8 @@ from the question:
    `realized_usd` and `open_value_usd` (null when no open positions are priced).
    `balance_usd` is null for most traders (cash shown only by choice): leave it out.
 2. For each of the 3: `get_trader_portfolio(handle=<handle>, limit=10,
-   include=holdings,perps)`. Without `include` a book is 400 KB or more and fails the
-   256 KB read cap; if one still fails as too large, continue with the others and say so.
+   include=holdings,perps)`: the 10 largest holdings by value and every open perp.
+   If one fails, continue with the others and say so.
 3. **Aggregate.**
    - Holdings: key by `symbol`; a `KNOWN-…` symbol is an unlisted token, key it by
      `asset_key` ([references/chains.md](references/chains.md)).

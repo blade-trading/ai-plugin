@@ -27,8 +27,8 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      (1-minute buckets over one hour, the small read).
    - "How did it move" over a week: `get_prediction_event(key=<key>, interval=1w)`.
      One `1w` read (30-minute buckets) covers both horizons: current `price` minus the
-     `history[].p` nearest 24h ago and 7d ago. A 30-outcome ladder at `1w` is on the
-     order of 80 KB.
+     `history[].p` nearest 24h ago and 7d ago. Each charted `history` is at most 60
+     points spread evenly over the window, the newest kept.
    - At most 8 outcomes carry `history` per call: the likeliest, with the keyed one always
      among them (sports events: the match winner only). The rest have `history: []` and
      `history_omitted` (`not_charted` past the cap, `read_failed` on an upstream error).

@@ -30,12 +30,14 @@ is not a track record.
 3. **Their book.** `get_trader_portfolio(handle=<handle>, limit=10,
    include=holdings,perps,closed)`.
    - `include` takes any of `holdings`, `closed`, `activity`, `realized_history`,
-     `balance_history`, `perps`, `cash_rows`; any other name is a 400. Without it the
-     answer is 400 KB or more, mostly `activity` and `balance_history`. The scalar
+     `balance_history`, `perps`, `cash_rows`; any other name is a 400. Without it every
+     section but `activity` comes back (about 20 KB). The scalar
      fields always come back: `cash_usd`, `realized_total_usd`, `best_realized_usd`,
      `worst_realized_usd`, `holdings_total`, `closed_total` and `perp_summary`
      (`realized_usd`, `fees_usd`, `funding_usd`, `net_usd`, `unrealized_usd`; each can be
-     null). `limit` caps `holdings` and `closed`, not `perps`.
+     null). Lists come largest first (`sort=highest`); `limit` caps `holdings`, `closed`
+     and closed perps each, every open perp is listed. `next_offset` means a list has
+     more: pass it as `offset`. Closed rows' `fills` and `disposals` are counts.
    - Holdings: `symbol`, `qty_usd`, `unrealized_usd`. Perps: `symbol`, `side`, `status`
      (`open` or `closed`), `realized_usd`, `fees_usd`, `funding_usd`, `net_usd`. Closed
      rows have `realized_usd` but no `symbol`: identify them by `asset_key`
@@ -43,7 +45,7 @@ is not a track record.
    - Report numbers as given. Balance, cash and open value do not always reconcile; do
      not recompute them.
 4. **Recent activity, only when asked.** `get_trader_activity(handle=<handle>,
-   filter=trades, limit=20)` (about 40 KB). A leg with `asset_key` `polymarket` or
+   filter=trades, limit=20)` (about 600 bytes a row). A leg with `asset_key` `polymarket` or
    `hyperliquid` is cash moving into that venue, not a trade of a named market.
 5. **Answer**: one header line (handle, followers, joined), a holdings table, then the
    record: realized PnL with the number of sales, hit rate with sample size, worst

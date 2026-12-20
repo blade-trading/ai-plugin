@@ -23,9 +23,8 @@ first string match.
    - Report `token.mark`, `token.liquidity_usd`, `stats.activity.volume_24h_usd`,
      `stats.activity.price_change_24h` (a fraction) and `stats.windows` (5M/1H/4H/1D).
    - Chart only when asked: `get_token_candles(chain=…, address=…, tf=60, from=<now-86400>)`
-     for a day, `tf=1D, from=<now-30*86400>` for a month. Always pass `tf` and `from`
-     (unix **seconds**); with no window the default (1-minute bars) is over the 256 KiB
-     read cap and errors.
+     for a day, `tf=1D, from=<now-30*86400>` for a month (`from`/`to` unix **seconds**).
+     The answer is the newest 500 bars (`limit`, max 1000); `next_to` pages back.
 3. **Only when asked why a spot token moved or who is behind it** (EVM chains and
    Solana; same `chain` and `address` as `get_token`):
    - **Who traded during a move**: `get_token_trades(chain=…, address=…, from=<unix s>,
@@ -51,7 +50,7 @@ first string match.
    - Candles: `get_perp_candles(coin=BTC-PERP, interval=1h)` (default window is the last 7
      days). `from`/`to` are unix **milliseconds**. The result is parallel arrays
      `t,o,h,l,c,v` joined by index, `t` in seconds: the newest 500 bars (`limit`, max
-     2000). `next_to` means older bars were left out; pass it as `to` for the page before.
+     1000). `next_to` means older bars were left out; pass it as `to` for the page before.
    - Stock and commodity perps (HIP-3) are in search and discover as `XYZ-NVDA-PERP`
      (`ticker` NVDA, with `funding_1h_pct`).
    - Funding over time: `get_perp_funding(coin=BTC-PERP)` (last 7 days of hourly rates in

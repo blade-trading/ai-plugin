@@ -15,8 +15,7 @@ its sample size.
 2. `get_trader_portfolio(handle=<handle>, limit=10,
    include=holdings,perps,closed,realized_history)`. The scalar totals
    (`realized_total_usd`, `best_realized_usd`, `worst_realized_usd`, `perp_summary`) come
-   back whatever `include` says; leaving `activity` and `balance_history` out keeps the
-   answer to tens of KB instead of 400 KB or more.
+   back whatever `include` says. Lists come largest first; `next_offset` pages them.
 3. For the record numbers, find `items[].actor.handle` in
    `list_traders(window=30d, min_sales=1, limit=50)`: `sales`, `hit_rate`, `return_pct`,
    `rank`. Missing from that page means outside the top 50 at that floor, not zero sales.
