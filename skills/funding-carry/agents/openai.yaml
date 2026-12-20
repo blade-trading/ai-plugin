@@ -1,0 +1,11 @@
+interface:
+  display_name: "Funding carry"
+  short_description: "Perps where funding pays"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "syndicate"
+      description: "Syndicate public market data (read-only)"
+      transport: "streamable_http"
+      url: "https://gateway.syndicate.trade/mcp"

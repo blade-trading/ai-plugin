@@ -11,7 +11,9 @@ The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.tr
 | first-run-tour | A short live demo of what the plugin can show |
 | asset-lookup | Price, chart and stats for one token, stock token or perp; a perp's order book depth; who traded a token's move and who holds it |
 | market-screener | Top movers, volume, newest and ending-soon markets, by category |
-| cross-venue-lens | One view of a perp, its Polymarket strike odds and the stock token |
+| cross-venue-lens | One view of a perp, its Polymarket strike odds and the stock token; where the two disagree |
+| funding-carry | Perps where funding pays longs or shorts, how steady it has been and how deep the book is |
+| polymarket-ladder | Strike ladders and bracket events checked for odds that contradict each other or are too thin |
 | prediction-markets | Polymarket events, odds, history, order book depth, top holders and who traded a window |
 | morning-brief | Majors, BTC's week, gainers, losers and the busiest predictions |
 | trader-records | Top traders and a public trader's record, holdings and activity |
