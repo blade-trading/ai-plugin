@@ -1,6 +1,6 @@
 ---
 name: asset-lookup
-description: Use when the user asks for the price, chart, liquidity or details of a named coin, token, tokenised stock or perp on Syndicate (for example "price of HYPE", "chart NVDA", "is TRUMP liquid", "how deep is the BTC perp book"). Resolves an ambiguous name to the right venue and chain first, then reads price, stats, candles and, for perps, the order book.
+description: Use when the user asks for the price, chart, liquidity or details of a named coin, token, tokenised stock or perp on Syndicate (for example "price of HYPE", "chart NVDA", "is TRUMP liquid", "how deep is the BTC perp book", "who bought BONK in that pump", "who holds this token"). Resolves an ambiguous name to the right venue and chain first, then reads price, stats and candles; for perps the order book, and for spot tokens who traded a window and who holds the most.
 ---
 
 # Asset lookup
@@ -26,7 +26,24 @@ first string match.
      for a day, `tf=1D, from=<now-30*86400>` for a month. Always pass `tf` and `from`
      (unix **seconds**); with no window the default (1-minute bars) is over the 256 KiB
      read cap and errors.
-3. **Perp.** Discover and search ids look like `BTC-PERP` or `XYZ-NVDA-PERP`; candles and
+3. **Only when asked why a spot token moved or who is behind it** (EVM chains and
+   Solana; same `chain` and `address` as `get_token`):
+   - **Who traded during a move**: `get_token_trades(chain=…, address=…, from=<unix s>,
+     to=<unix s>, include=["wallets","minutes"])` with a window a few minutes either side
+     of the move (take the times from `get_token_candles`). `wallets` ranks the top 25 by
+     gross USD with `net_usd` (buys minus sells, the trader's side); `minutes` shows when;
+     `window.buy_usd`/`sell_usd` total the window. The swaps are the token's top pool only
+     (`window.pool`): say so, since flow in its other pools is not counted. One read takes
+     at most 2,000 swaps: if `window.complete` is false, say swaps before
+     `window.scanned_to` were not reached, and narrow the window or raise `min_usd` rather
+     than reading it as quiet. Show a few wallets, not the table.
+   - **Who holds it**: `get_token_holders(chain=…, address=…, limit=10)`: the largest
+     wallets with `balance`, `value_usd` and `category`. `pair` (a liquidity pool),
+     `exchange`, `burn`, `locker` and `bridge` wallets are not traders: set them aside
+     before naming a whale. `top10_pct` is the share of supply the ten largest hold.
+     Then check whether the wallets that bought the move still hold.
+   - Wallets are on-chain addresses, not Syndicate users. Do not guess who owns one.
+4. **Perp.** Discover and search ids look like `BTC-PERP` or `XYZ-NVDA-PERP`; candles and
    funding take that id or the Hyperliquid coin (`BTC`, `xyz:NVDA`).
    - Stats: `get_quotes(ids=[<instrument_symbol>])`, e.g. `BTC-PERP`, gives `price_usd`,
      `change_24h_pct`, `open_interest_usd`, `volume_24h_usd`, and `funding_1h_pct` (hourly
@@ -44,15 +61,15 @@ first string match.
      and `depth_usd`: per side, the USD resting within 0.1%, 0.5% and 1% of mid, about
      the most a market order fills before moving the price that far. Say the read is
      seconds old. A null band is unknown, not zero.
-4. **Several assets** ("prices of BTC, NVDA and HYPE"): resolve each, then one
+5. **Several assets** ("prices of BTC, NVDA and HYPE"): resolve each, then one
    `get_quotes(ids=[…])` with every id (up to 50), not one read per asset. It takes a
    search hit's `instrument_symbol`, a token's `<chain_slug>:<address>` or a market's
    `condition_id`, and lists ids it could not price under `not_found`.
-5. **News, when asked** ("why is SOL up", "any news on ETH"):
+6. **News, when asked** ("why is SOL up", "any news on ETH"):
    `get_news(coin=<ticker or perp id>, limit=5)`. It covers about 25 major crypto coins
    only; for anything else say there is no news source. Quote headlines as headlines,
    with source and time, and credit CoinGecko.
-6. **Answer** in 3-6 lines: instrument (ticker, kind, chain or venue), price, 24h change,
+7. **Answer** in 3-6 lines: instrument (ticker, kind, chain or venue), price, 24h change,
    liquidity or open interest, 24h volume, and one line on the chart if requested. Round
    long decimal strings. Add a link-free note of which instrument you chose when there
    were alternatives.
