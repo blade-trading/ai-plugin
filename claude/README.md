@@ -16,7 +16,7 @@ The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.tr
 | morning-brief | Majors, BTC's week, gainers, losers and the busiest predictions |
 | trader-records | Top traders and a public trader's record, holdings and activity |
 | trader-story | A profile of one public trader's style and recent moves |
-| top-traders-holdings | What the top traders hold in common |
+| top-traders-holdings | What the top traders on Hyperliquid, Polymarket or Syndicate hold |
 
 ## Support
 

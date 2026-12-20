@@ -1,6 +1,6 @@
 interface:
   display_name: "Top traders' holdings"
-  short_description: "What top public books hold"
+  short_description: "What top traders hold"
 
 dependencies:
   tools:
