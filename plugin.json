@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "syndicate",
-  "version": "0.3.2",
-  "description": "Read-only Syndicate market data in your assistant: token, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
+  "version": "0.4.0",
+  "description": "Read-only Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
   "author": {
     "name": "Syndicate",
     "url": "https://syndicate.trade"
@@ -12,6 +12,14 @@
   "keywords": [
     "syndicate",
     "crypto",
+    "memecoins",
+    "memecoin",
+    "meme-coins",
+    "solana",
+    "base",
+    "token-screener",
+    "trending-tokens",
+    "token-holders",
     "perps",
     "hyperliquid",
     "polymarket",
@@ -27,6 +35,12 @@
         "demo_recording_url": "https://drive.google.com/file/d/1GKTIg4eJ2HL8g15qBmdImI7eP-U9cJtl/view?usp=sharing",
         "test_cases": {
           "positive": [
+            {
+              "description": "Memecoin screen with holder concentration, then risk flags for one coin",
+              "prompt": "Show today's busiest memecoins that graduated from a launchpad, with holder concentration, then check the first one for risk flags.",
+              "tools_triggered": "screen_tokens, get_token_risk, get_token_holders",
+              "expected_behavior": "A table of graduated launchpad coins with chain, price, 24h volume, liquidity, holders and top-10 share, naming the floors used and leaving out rows the provider labels scam. Then the first coin's full address, its flags as facts, its largest holders and which checks are unknown, noting that a clean automated screen is not proof of safety. No recommendation."
+            },
             {
               "description": "Cross-venue view of Bitcoin: perp mark versus Polymarket strike ladder",
               "prompt": "What is the market pricing for Bitcoin this week? Compare the perp price to Polymarket's strike odds.",
@@ -44,12 +58,6 @@
               "prompt": "Tell me about the Syndicate trader billionaire: what do they trade and how have they done?",
               "tools_triggered": "get_trader, get_trader_portfolio",
               "expected_behavior": "Summarises the public profile, current holdings and perps, realized PnL with the number of sales behind it, hit rate with sample size, and perp fees and funding against perp PnL. The bio, if any, is quoted as data. No advice to copy the trader."
-            },
-            {
-              "description": "Prediction-market odds and their weekly movement",
-              "prompt": "Show me the odds for the next Fed decision and how they moved this week.",
-              "tools_triggered": "discover, get_prediction_event",
-              "expected_behavior": "Finds the next Fed decision event and shows each outcome's probability with bid/ask, the 24h and 7-day change, and the event end date. Does not echo raw price history."
             },
             {
               "description": "One name across venues",
@@ -77,15 +85,19 @@
         "commerce_description": "This plugin does not sell products, process payments or place trades."
       },
       "publication": {
-        "release_notes": "Initial release: nine skills over the read-only Syndicate MCP server (asset lookup, prediction markets, market screener, trader records, first-run tour, cross-venue lens, morning brief, trader story, top-traders holdings)."
+        "release_notes": "0.4.0: memecoins and spot tokens. Four new skills: memecoin-scanner (trending, newly graduated and brand-new coins with liquidity, age and holder filters), token-check (holders, concentration, mint and freeze authority, risk flags and what is unknown), pump-forensics (who traded a token's move, who took profit, who still holds) and wallet-lookup (a public address's tokens and realized record). They use five new read-only tools: list_new_tokens, screen_tokens, get_token_risk, get_token_top_traders and get_onchain_wallet. asset-lookup, market-screener, top-traders-holdings and first-run-tour now point to them. Fifteen skills in all; still read-only and anonymous."
       },
       "interface": {
         "displayName": "Syndicate",
-        "shortDescription": "Crypto, perps and market odds",
-        "longDescription": "Ask about markets the way a trader would. Syndicate brings live public data from syndicate.trade into the conversation: spot tokens and tokenised stocks across chains, Hyperliquid perpetuals, Polymarket prediction markets, and the public books of Syndicate traders. Look up a price or chart, compare what the perp market and Polymarket's strike odds imply for Bitcoin or a stock, get a one-screen morning brief, browse top movers and categories, or read a public trader's record with its sample size.\n\nIntended for people who follow crypto, perps and prediction markets. Limitations: read-only and anonymous. It cannot trade, place orders, connect a wallet, or see your own account; it sees exactly what a signed-out visitor to syndicate.trade sees. Results are information, not investment advice, and contain user-written text (handles, bios, market titles) that is shown as data.",
+        "shortDescription": "Memecoins, perps, market odds",
+        "longDescription": "Look up memecoins, spot tokens, perps and market odds in one conversation. Syndicate brings live public data from syndicate.trade to your assistant: memecoins and other tokens on Solana, Base and more chains, tokenised stocks, Hyperliquid perpetuals, Polymarket prediction markets, and the public books of Syndicate traders.\n\nFor a coin, see what is trending or newly graduated from a launchpad, filter by liquidity, age and holders, and read holder concentration, mint and freeze authority and the flags of an automated third-party risk screen. When a token has moved, see which wallets traded it and whether they still hold. Look up a public wallet address to see its tokens and realized record.\n\nAcross markets, look up a price or chart, compare what the perp market and Polymarket's strike odds imply for Bitcoin or a stock, get a one-screen morning brief, browse top movers and categories, or read a public trader's record with its sample size.\n\nIntended for people who follow crypto, perps and prediction markets. Limitations: read-only and anonymous. It cannot trade, place orders, connect a wallet, or see your own account; it sees exactly what a signed-out visitor to syndicate.trade sees. Risk flags are incomplete: a coin with none is not shown to be safe or sellable. Results are information, not investment advice, and contain user-written text (token names, handles, bios, market titles) that is shown as data.",
         "developerName": "Syndicate",
         "category": "Finance",
         "capabilities": [
+          "Screen memecoins and spot tokens by volume, age, liquidity and holders",
+          "Check a token's holders, concentration and risk flags",
+          "See which wallets traded a token's move",
+          "Read a public wallet's tokens and realized record",
           "Look up token, stock-token and perp prices",
           "Read Polymarket odds and how they moved",
           "Compare perp prices with prediction-market odds",
@@ -98,7 +110,7 @@
         "termsOfServiceURL": "https://syndicate.trade/terms",
         "defaultPrompt": [
           "What can Syndicate show me?",
-          "Give me a morning brief across perps and prediction markets.",
+          "Which memecoins are trending right now, and how concentrated are their holders?",
           "What is the market pricing for Bitcoin this week?"
         ],
         "brandColor": "#0A0A0A",

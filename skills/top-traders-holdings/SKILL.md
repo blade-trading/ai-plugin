@@ -1,6 +1,6 @@
 ---
 name: top-traders-holdings
-description: Use when the user asks who the best traders on Hyperliquid, Polymarket or Syndicate are and what they hold or trade right now, or what the top-ranked books have in common.
+description: Use when the user asks who the best traders on Hyperliquid, Polymarket or Syndicate are and what they hold or trade right now, or what the top-ranked books have in common. For the top traders of one coin use pump-forensics; for one wallet address use wallet-lookup.
 ---
 
 # Top traders' holdings

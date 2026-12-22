@@ -1,6 +1,6 @@
 # Syndicate
 
-Read-only public market data from [Syndicate](https://syndicate.trade) in your assistant: token, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records.
+Read-only public market data from [Syndicate](https://syndicate.trade) in your assistant: memecoins and other spot tokens with their holders and risk flags, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records.
 
 The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.trade/mcp> over Streamable HTTP. It needs no account and no key. The server returns public data only: it cannot trade, place orders, connect a wallet or see your account, and it sees exactly what a signed-out visitor to syndicate.trade sees. Results are information, not investment advice.
 
@@ -9,8 +9,12 @@ The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.tr
 | Skill | What it does |
 | --- | --- |
 | first-run-tour | A short live demo of what the plugin can show |
-| asset-lookup | Price, chart and stats for one token, stock token or perp; a perp's order book depth; who traded a token's move and who holds it |
-| market-screener | Top movers, volume, newest and ending-soon markets, by category |
+| asset-lookup | Price, chart and stats for one token, stock token or perp; a perp's order book depth |
+| memecoin-scanner | Trending, newly graduated and brand-new coins, filtered by liquidity, age, holders and concentration |
+| token-check | One coin's holders, concentration, mint and freeze authority and risk flags, with what is unknown |
+| pump-forensics | Who bought and sold during a token's move, who took profit and who still holds |
+| wallet-lookup | What a public wallet address holds and its realized record |
+| market-screener | Top movers, volume and ending-soon markets across perps, stock tokens and predictions, by category |
 | cross-venue-lens | One view of a perp, its Polymarket strike odds and the stock token; where the two disagree |
 | funding-carry | Perps where funding pays longs or shorts, how steady it has been and how deep the book is |
 | polymarket-ladder | Strike ladders and bracket events checked for odds that contradict each other or are too thin |

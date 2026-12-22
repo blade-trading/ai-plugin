@@ -1,8 +1,8 @@
 {
   "name": "syndicate",
   "displayName": "Syndicate",
-  "version": "0.3.2",
-  "description": "Read-only Syndicate market data in your assistant: token, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
+  "version": "0.4.0",
+  "description": "Read-only Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
   "author": {
     "name": "Syndicate",
     "url": "https://syndicate.trade"
@@ -11,6 +11,14 @@
   "keywords": [
     "syndicate",
     "crypto",
+    "memecoins",
+    "memecoin",
+    "meme-coins",
+    "solana",
+    "base",
+    "token-screener",
+    "trending-tokens",
+    "token-holders",
     "perps",
     "hyperliquid",
     "polymarket",

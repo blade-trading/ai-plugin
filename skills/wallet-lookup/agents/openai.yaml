@@ -1,0 +1,11 @@
+interface:
+  display_name: "Wallet lookup"
+  short_description: "A public wallet's coins and record"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "syndicate"
+      description: "Syndicate public market data (read-only)"
+      transport: "streamable_http"
+      url: "https://gateway.syndicate.trade/mcp"

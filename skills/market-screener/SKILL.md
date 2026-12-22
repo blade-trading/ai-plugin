@@ -1,6 +1,6 @@
 ---
 name: market-screener
-description: Use when the user wants to browse, filter or rank markets on Syndicate - top movers, highest volume, newest, ending soon, or a category such as Fed rates, elections, AI or crypto prices - across spot tokens, tokenised stocks, perps and prediction markets.
+description: Use when the user wants to browse, filter or rank perps, tokenised stocks or prediction markets on Syndicate - top movers, highest volume, funding, open interest, newest or ending soon, or a category such as Fed rates, elections, AI or crypto prices. For memecoins and other on-chain spot tokens (trending, new launches, gainers on a chain) use memecoin-scanner.
 ---
 
 # Market screener
@@ -11,7 +11,9 @@ junk (a +8.5e25% move on $0.05 of liquidity), so always scope and floor.
 ## Workflow
 
 1. **Pick the kind first**: `spot`, `tokenised_stock`, `perp` or `prediction` (comma lists
-   allowed). "Movers" with no kind means perps: they are liquid and clean.
+   allowed). "Movers" with no kind means perps: they are liquid and clean. Memecoins and
+   spot tokens on their own are the memecoin-scanner skill's: it sees holders, age and risk,
+   which these rows lack. Use `kind=spot` here only to set tokens beside the other kinds.
 2. **Category?** Prediction categories are tag slugs: call `discover_categories()` and
    match the user's words to a `slug` (e.g. `fed-rates`, `politics`, `crypto`,
    `geopolitics`). Do not guess slugs.

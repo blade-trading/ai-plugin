@@ -1,6 +1,6 @@
 # Syndicate AI plugin
 
-Eleven shared Agent Skills connect assistants to read-only public market data from the Syndicate MCP server: tokenized assets, Hyperliquid perps, Polymarket odds, cross-venue comparisons, funding and odds-consistency scans, market screening, and public trader records.
+Fifteen shared Agent Skills connect assistants to read-only public market data from the Syndicate MCP server: memecoins and other spot tokens with their holders, risk flags and top traders, tokenized stocks, Hyperliquid perps, Polymarket odds, cross-venue comparisons, funding and odds-consistency scans, market screening, and public trader records.
 
 MCP endpoint: <https://gateway.syndicate.trade/mcp> (Streamable HTTP, no authentication). The server exposes public data only; it cannot trade, access personal accounts, or give investment recommendations.
 
@@ -31,7 +31,7 @@ The root portable manifest is included in the package for local installs. Public
 
 ## Skills
 
-`asset-lookup`, `cross-venue-lens`, `first-run-tour`, `funding-carry`, `market-screener`, `morning-brief`, `polymarket-ladder`, `prediction-markets`, `top-traders-holdings`, `trader-records`, and `trader-story`.
+`asset-lookup`, `cross-venue-lens`, `first-run-tour`, `funding-carry`, `market-screener`, `memecoin-scanner`, `morning-brief`, `polymarket-ladder`, `prediction-markets`, `pump-forensics`, `token-check`, `top-traders-holdings`, `trader-records`, `trader-story`, and `wallet-lookup`.
 
 ## Validation
 
