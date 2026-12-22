@@ -31,10 +31,10 @@ first string match.
      to=<unix s>, include=["wallets","minutes"])` with a window a few minutes either side
      of the move (take the times from `get_token_candles`). `wallets` ranks the top 25 by
      gross USD with `net_usd` (buys minus sells, the trader's side); `minutes` shows when;
-     `window.buy_usd`/`sell_usd` total the window. The swaps are from one pool, the
-     token's busiest over 24 h (`window.pool`): say so, since flow in its other pools is
-     not counted. One read takes at most 2,000 swaps: if `window.complete` is false, say
-     swaps before `window.scanned_to` were not reached, and narrow the window or raise
+     the result's `window` object totals it (`buy_usd`, `sell_usd`). The swaps are from one pool, the
+     token's busiest over 24 h (its `pool` field): say so, since flow in its other pools is
+     not counted. One read takes at most 2,000 swaps: if its `complete` field is false, say
+     swaps before its `scanned_to` were not reached, and narrow the window or raise
      `min_usd` rather than reading it as quiet. Show a few wallets, not the table.
    - **Who holds it**: `get_token_holders(chain=…, address=…, limit=10)`: the largest
      wallets with `balance`, `value_usd` (balance x `price_usd`, the market price, not

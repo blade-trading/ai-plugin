@@ -83,9 +83,9 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      shows when. Then `get_prediction_holders` for whether those wallets still hold, and
      `get_prediction_book` for what is resting now. A market scan starts at now and reads
      back about 10,000 trades, so on a busy market an old window is out of reach however
-     narrow it is: if `window.complete` is false, say older trades were not reached, and
+     narrow it is: if the result's `window` object has `complete` false, say older trades were not reached, and
      raise `min_usd` or pass `wallet` rather than narrowing. The feed can run up to ~5
-     minutes behind (`window.fetched_at`, `window.newest_t`, the newest trade seen): never
+     minutes behind (its `fetched_at` and `newest_t`, the newest trade seen): never
      read a missing last-minute trade as "nothing happened". Show a few wallets, not the
      table.
 5. Note that probabilities are market prices, not forecasts by Syndicate.

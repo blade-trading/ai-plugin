@@ -24,19 +24,17 @@ filter, units) are the market-screener skill's; follow them, do not restate them
 
 ## Output
 
-```
-Syndicate brief · <date, UTC>
-Majors      <coin> <price> (<24h %>) · … 
-BTC 7d      <first close> → <last close> (<change>), range <min low>–<max high>
-Gainers     <coin> <+%> ($<vol>) · …
-Losers      <coin> <−%> ($<vol>) · …
-Busiest predictions
-  • <event name>: <top outcome> <p>% · <second> <p>%  ($<24h vol>)
-Fed         <meeting>: <outcome> <p>% · <outcome> <p>%
-News        <title> (<source>, <asset_id>) · …
-Watchlist   <id> <price> (<24h %>) · …          (only with a watchlist)
-Powered by CoinGecko (news)
-```
+A short block, one line per label, labels padded so the values line up:
+
+- **Syndicate brief · date (UTC)**, as the heading line.
+- **Majors**: coin, price, 24h % for each major, separated by `·`.
+- **BTC 7d**: first close → last close (change), then the range, min low to max high.
+- **Gainers** and **Losers**: coin, 24h %, dollar volume, separated by `·`.
+- **Busiest predictions**: one bullet per event, its name, then the top outcome and the second with their percents, then the 24h volume.
+- **Fed**: the meeting, then its outcomes with percents.
+- **News**: title (source, asset id), separated by `·`.
+- **Watchlist**: id, price, 24h %, only when there is a watchlist.
+- Last line: "Powered by CoinGecko (news)".
 
 - Percent with one decimal; prices rounded to the coin's scale; volume in dollars, shortened to K or M.
 - For each prediction show at most the two highest-priced outcomes.
