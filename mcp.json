@@ -7,7 +7,14 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "none"
+            "type": "mixed",
+            "authorizationUrl": "https://app.syndicate.trade/oauth/authorize",
+            "tokenUrl": "https://gateway.syndicate.trade/oauth/token",
+            "registrationUrl": "https://gateway.syndicate.trade/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": ["account:read"]
           }
         }
       }

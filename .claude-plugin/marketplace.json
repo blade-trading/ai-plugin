@@ -9,7 +9,7 @@
     {
       "name": "syndicate",
       "source": "./",
-      "description": "Read-only Syndicate market data: memecoins and spot tokens, perps, Polymarket odds, briefs and public trader records."
+      "description": "Syndicate market data: memecoins and spot tokens, perps, Polymarket odds, briefs and public trader records. Optional sign-in for your own portfolio and posts."
     }
   ]
 }

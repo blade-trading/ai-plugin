@@ -1,8 +1,8 @@
 {
   "name": "syndicate",
   "displayName": "Syndicate",
-  "version": "0.4.0",
-  "description": "Read-only Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
+  "version": "0.5.0",
+  "description": "Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, daily briefs and public trader records. No account needed; sign in to Syndicate, if you like, to see your own portfolio and post.",
   "author": {
     "name": "Syndicate",
     "url": "https://syndicate.trade"

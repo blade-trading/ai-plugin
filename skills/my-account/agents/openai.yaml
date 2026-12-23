@@ -1,0 +1,11 @@
+interface:
+  display_name: "My account"
+  short_description: "Your portfolio, activity and posts"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "syndicate"
+      description: "Syndicate market data, and your own account if you sign in"
+      transport: "streamable_http"
+      url: "https://gateway.syndicate.trade/mcp"

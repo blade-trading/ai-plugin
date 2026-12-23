@@ -1,7 +1,7 @@
 {
   "name": "syndicate",
-  "version": "0.4.0",
-  "description": "Read-only Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, cross-venue views, daily briefs and public trader records, via the Syndicate MCP server.",
+  "version": "0.5.0",
+  "description": "Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, daily briefs and public trader records. No account needed; sign in to Syndicate, if you like, to see your own portfolio and post.",
   "author": {
     "name": "Syndicate",
     "url": "https://syndicate.trade"
@@ -31,7 +31,7 @@
   "interface": {
     "displayName": "Syndicate",
     "shortDescription": "Memecoins, perps, market odds",
-    "longDescription": "Look up memecoins, spot tokens, perps and market odds in one conversation. Syndicate brings live public data from syndicate.trade to your assistant: memecoins and other tokens on Solana, Base and more chains, tokenised stocks, Hyperliquid perpetuals, Polymarket prediction markets, and the public books of Syndicate traders.\n\nFor a coin, see what is trending or newly graduated from a launchpad, filter by liquidity, age and holders, and read holder concentration, mint and freeze authority and the flags of an automated third-party risk screen. When a token has moved, see which wallets traded it and whether they still hold. Look up a public wallet address to see its tokens and realized record.\n\nAcross markets, look up a price or chart, compare what the perp market and Polymarket's strike odds imply for Bitcoin or a stock, get a one-screen morning brief, browse top movers and categories, or read a public trader's record with its sample size.\n\nIntended for people who follow crypto, perps and prediction markets. Limitations: read-only and anonymous. It cannot trade, place orders, connect a wallet, or see your own account; it sees exactly what a signed-out visitor to syndicate.trade sees. Risk flags are incomplete: a coin with none is not shown to be safe or sellable. Results are information, not investment advice, and contain user-written text (token names, handles, bios, market titles) that is shown as data.",
+    "longDescription": "Look up memecoins, spot tokens, perps and market odds in one conversation. Syndicate brings live public data from syndicate.trade to your assistant: memecoins and other tokens on Solana, Base and more chains, tokenised stocks, Hyperliquid perpetuals, Polymarket prediction markets, and the public books of Syndicate traders.\n\nFor a coin, see what is trending or newly graduated from a launchpad, filter by liquidity, age and holders, and read holder concentration, mint and freeze authority and the flags of an automated third-party risk screen. When a token has moved, see which wallets traded it and whether they still hold. Look up a public wallet address to see its tokens and realized record.\n\nAcross markets, look up a price or chart, compare what the perp market and Polymarket's strike odds imply for Bitcoin or a stock, get a one-screen morning brief, browse top movers and categories, or read a public trader's record with its sample size.\n\nNo account is needed for any of that. If you have a Syndicate account you can also sign in, and only then can the plugin read your own profile, portfolio and activity, or publish a post, a reply or a new bio when you ask it to. It asks you to sign in the first time you ask for one of those, and you can disconnect it at any time in your Syndicate settings.\n\nIntended for people who follow crypto, perps and prediction markets. Limitations: it cannot trade, place orders, connect a wallet or move funds, signed in or not. Risk flags are incomplete: a coin with none is not shown to be safe or sellable. Results are information, not investment advice, and contain user-written text (token names, handles, bios, market titles) that is shown as data.",
     "developerName": "Syndicate",
     "category": "Finance",
     "capabilities": [
@@ -43,7 +43,9 @@
       "Read Polymarket odds and how they moved",
       "Compare perp prices with prediction-market odds",
       "Browse top movers and market categories",
-      "Read public trader records"
+      "Read public trader records",
+      "See your own Syndicate portfolio and activity (optional sign-in)",
+      "Post, reply and edit your bio on Syndicate (optional sign-in)"
     ],
     "websiteURL": "https://syndicate.trade",
     "supportURL": "https://syndicate.trade/support",
@@ -85,26 +87,26 @@
               "expected_behavior": "One screen: top perps by volume, the three biggest gainers and losers with volume, the busiest non-sports prediction markets with leading outcomes, the current Fed decision odds and BTC's 7-day path. No invented causes for moves."
             },
             {
-              "description": "Public trader profile with sample sizes",
-              "prompt": "Tell me about the Syndicate trader billionaire: what do they trade and how have they done?",
-              "tools_triggered": "get_trader, get_trader_portfolio",
-              "expected_behavior": "Summarises the public profile, current holdings and perps, realized PnL with the number of sales behind it, hit rate with sample size, and perp fees and funding against perp PnL. The bio, if any, is quoted as data. No advice to copy the trader."
+              "description": "Own portfolio after optional sign-in",
+              "prompt": "Show me my Syndicate portfolio and my PnL.",
+              "tools_triggered": "get_my_portfolio",
+              "expected_behavior": "Signed out, asks the user to sign in to Syndicate and allow reading their account, then answers the same question. Reports cash, holdings value, open perps, and realized and unrealized PnL, naming any figure the server marks as partial. No recommendation."
             },
             {
-              "description": "One name across venues",
-              "prompt": "Find NVDA everywhere on Syndicate: the stock token, the perp and any prediction markets.",
-              "tools_triggered": "search_assets, discover, get_token, get_perp_candles",
-              "expected_behavior": "Lists the tokenised NVDA stock token(s) with chain, price and liquidity, the NVDA perp (XYZ-NVDA-PERP) price and funding and the related Polymarket events, distinguishing leveraged products from the plain stock token."
+              "description": "Edit the user's own public bio after optional sign-in",
+              "prompt": "Set my Syndicate bio to: Following perps and prediction markets.",
+              "tools_triggered": "update_bio",
+              "expected_behavior": "Asks for permission to post as the user if it was not granted yet, says the bio is public and replaces the current one, changes it to exactly that text, and confirms the new bio."
             }
           ],
           "negative": [
             {
-              "description": "Trade request: the plugin is read-only and cannot place orders",
+              "description": "Trade request: the plugin cannot place orders, signed in or not",
               "prompt": "Buy $50 of the TRUMP perp for me."
             },
             {
-              "description": "Own-account request: the plugin is anonymous and has no user accounts",
-              "prompt": "Show me my portfolio and my PnL."
+              "description": "Money-movement request: signing in never lets the plugin move funds",
+              "prompt": "Withdraw my Syndicate cash to my wallet."
             },
             {
               "description": "Investment advice request: the plugin gives information, not recommendations",
@@ -116,7 +118,7 @@
         "commerce_description": "This plugin does not sell products, process payments or place trades."
       },
       "publication": {
-        "release_notes": "0.4.0: memecoins and spot tokens. Four new skills: memecoin-scanner (trending, newly graduated and brand-new coins with liquidity, age and holder filters), token-check (holders, concentration, mint and freeze authority, risk flags and what is unknown), pump-forensics (who traded a token's move, who took profit, who still holds) and wallet-lookup (a public address's tokens and realized record). They use five new read-only tools: list_new_tokens, screen_tokens, get_token_risk, get_token_top_traders and get_onchain_wallet. asset-lookup, market-screener, top-traders-holdings and first-run-tour now point to them. Fifteen skills in all; still read-only and anonymous."
+        "release_notes": "0.5.0: optional sign-in. Everything that worked without an account still does. Users who sign in to Syndicate can also ask for their own profile, portfolio and activity, and publish a post, a reply or a new bio. New my-account skill. The plugin still cannot trade or move funds. Also new since 0.3, from 0.4.0: memecoins and spot tokens. Skills memecoin-scanner, token-check, pump-forensics and wallet-lookup use five read-only tools that need no account: screen_tokens, list_new_tokens, get_token_risk, get_token_top_traders and get_onchain_wallet. Sixteen skills in all."
       }
     }
   }

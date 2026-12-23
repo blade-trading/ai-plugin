@@ -1,8 +1,8 @@
 # Syndicate AI plugin
 
-Fifteen shared Agent Skills connect assistants to read-only public market data from the Syndicate MCP server: memecoins and other spot tokens with their holders, risk flags and top traders, tokenized stocks, Hyperliquid perps, Polymarket odds, cross-venue comparisons, funding and odds-consistency scans, market screening, and public trader records.
+Sixteen shared Agent Skills connect assistants to public market data from the Syndicate MCP server: memecoins and other spot tokens with their holders, risk flags and top traders, tokenized stocks, Hyperliquid perps, Polymarket odds, cross-venue comparisons, funding and odds-consistency scans, market screening, and public trader records.
 
-MCP endpoint: <https://gateway.syndicate.trade/mcp> (Streamable HTTP, no authentication). The server exposes public data only; it cannot trade, access personal accounts, or give investment recommendations.
+MCP endpoint: <https://gateway.syndicate.trade/mcp> (Streamable HTTP). Sign-in is optional: every market-data tool works without an account, and signing in to Syndicate (OAuth) adds the user's own profile, portfolio, activity, posts and bio. It cannot trade, move funds, or give investment recommendations, signed in or not.
 
 ## Source of truth
 
@@ -29,9 +29,15 @@ The portable package uses root `plugin.json`, `mcp.json`, `skills/`, and `assets
 
 The root portable manifest is included in the package for local installs. Public ChatGPT submission still requires entering the MCP endpoint in the portal; the package does not register that server integration for you.
 
+## Optional sign-in
+
+Account tools (`get_my_account`, `get_my_portfolio`, `get_my_activity`, `update_bio`, `create_post`, `reply_to_post`) are listed to everyone. Calling one signed out answers with an OAuth challenge, so the client asks the user to sign in and retries. Reading asks for `account:read`; the first post or bio edit asks for `social:write` too. Users disconnect in Syndicate's Settings.
+
+`mcp.json` declares this to OpenAI as `mixed`. The gateway only lists and challenges while its `MCP_OFFER_SIGN_IN` switch is on, so turn that on in production before a version that promises sign-in reaches the mirror. OpenAI's reviewers also need a test account that signs in without an emailed code; its details go in the portal, never in this package.
+
 ## Skills
 
-`asset-lookup`, `cross-venue-lens`, `first-run-tour`, `funding-carry`, `market-screener`, `memecoin-scanner`, `morning-brief`, `polymarket-ladder`, `prediction-markets`, `pump-forensics`, `token-check`, `top-traders-holdings`, `trader-records`, `trader-story`, and `wallet-lookup`.
+`asset-lookup`, `cross-venue-lens`, `first-run-tour`, `funding-carry`, `market-screener`, `memecoin-scanner`, `morning-brief`, `my-account`, `polymarket-ladder`, `prediction-markets`, `pump-forensics`, `token-check`, `top-traders-holdings`, `trader-records`, `trader-story`, and `wallet-lookup`.
 
 ## Validation
 

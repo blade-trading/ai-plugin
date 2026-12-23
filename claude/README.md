@@ -1,8 +1,12 @@
 # Syndicate
 
-Read-only public market data from [Syndicate](https://syndicate.trade) in your assistant: memecoins and other spot tokens with their holders and risk flags, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records.
+Market data from [Syndicate](https://syndicate.trade) in your assistant: memecoins and other spot tokens with their holders and risk flags, stock-token and perp prices, Polymarket odds, cross-venue views, daily briefs and public trader records.
 
-The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.trade/mcp> over Streamable HTTP. It needs no account and no key. The server returns public data only: it cannot trade, place orders, connect a wallet or see your account, and it sees exactly what a signed-out visitor to syndicate.trade sees. Results are information, not investment advice.
+The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.trade/mcp> over Streamable HTTP. It needs no account: the market data is what a signed-out visitor to syndicate.trade sees. It cannot trade, place orders, connect a wallet or move funds, signed in or not. Results are information, not investment advice.
+
+## Optional sign-in
+
+If you have a Syndicate account, you can sign in to ask about your own profile, portfolio and activity, and to publish a post, a reply or a new bio. You are asked to sign in the first time you ask for one of those, and nothing is published unless you ask for it. Reading your account and posting as you are separate permissions. Disconnect at any time in Syndicate's Settings.
 
 ## Skills
 
@@ -20,6 +24,7 @@ The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.tr
 | polymarket-ladder | Strike ladders and bracket events checked for odds that contradict each other or are too thin |
 | prediction-markets | Polymarket events, odds, history, order book depth, top holders and who traded a window |
 | morning-brief | Majors, BTC's week, gainers, losers and the busiest predictions |
+| my-account | Your own Syndicate portfolio, activity and profile, and posting as you, after you sign in |
 | trader-records | Top traders and a public trader's record, holdings and activity |
 | trader-story | A profile of one public trader's style and recent moves |
 | top-traders-holdings | What the top traders on Hyperliquid, Polymarket or Syndicate hold |
