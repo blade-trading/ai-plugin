@@ -105,7 +105,16 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      minutes behind (its `fetched_at` and `newest_t`, the newest trade seen): never
      read a missing last-minute trade as "nothing happened". Show a few wallets, not the
      table.
-5. Note that probabilities are market prices, not forecasts by Syndicate.
+5. **Only when asked about form, past results or whether a team beats its odds**:
+   `get_prediction_history(participant=<team or player>, league=<league>, limit=20)`.
+   - `closing_price` is that team's own probability by the scheduled start, never the
+     result. Compare `teams[].priced_won` with `expected_wins`, and always give `priced`,
+     the sample size: 20 matches cannot show an edge.
+   - Head-to-head: the rows whose `opponent` is the other team. Rosters are not in the
+     data: say so, since a past result may be from another line-up.
+   - Check `team` and `league` on the rows; pass `league` when a name is shared. For a
+     renamed team ask for each name.
+6. Note that probabilities are market prices, not forecasts by Syndicate.
 
 ## Guardrails
 
