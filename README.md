@@ -31,7 +31,7 @@ The root portable manifest is included in the package for local installs. Public
 
 ## Optional sign-in
 
-Account tools (`get_my_account`, `get_my_portfolio`, `get_my_activity`, `update_bio`, `create_post`, `reply_to_post`) are listed to everyone. Calling one signed out answers with an OAuth challenge, so the client asks the user to sign in and retries. Reading asks for `account:read`; the first post or bio edit asks for `social:write` too. Users disconnect in Syndicate's Settings.
+Account tools (`get_my_account`, `get_my_portfolio`, `get_my_activity`, `get_my_order_history`, `update_bio`, `create_post`, `reply_to_post`) are listed to everyone. Calling one signed out answers with an OAuth challenge, so the client asks the user to sign in and retries. Reading asks for `account:read`; the first post or bio edit asks for `social:write` too. Users disconnect in Syndicate's Settings.
 
 `mcp.json` declares this to OpenAI as `mixed`. The gateway only lists and challenges while its `MCP_OFFER_SIGN_IN` switch is on, so turn that on in production before a version that promises sign-in reaches the mirror. OpenAI's reviewers also need a test account that signs in without an emailed code; its details go in the portal, never in this package.
 

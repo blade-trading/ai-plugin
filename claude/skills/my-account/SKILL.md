@@ -1,6 +1,6 @@
 ---
 name: my-account
-description: Use when the user asks about their own Syndicate account (for example "my portfolio", "how are my perps doing", "my recent trades", "my profile"), or asks to post, reply or change their bio on Syndicate. These tools need the user to sign in to Syndicate; everything else in this plugin works without it.
+description: Use when the user asks about their own Syndicate account (for example "my portfolio", "how are my perps doing", "my recent trades", "why did my stop fire", "my profile"), or asks to post, reply or change their bio on Syndicate. These tools need the user to sign in to Syndicate; everything else in this plugin works without it.
 ---
 
 # My account
@@ -42,8 +42,19 @@ when they ask, in words they approved.
 2. **Recent activity.** `get_my_activity(filter=trades, limit=20)`; `filter` is `all`,
    `trades`, `cash` or `transfers`. Rows are `items`, newest first; pass `next_cursor` as
    `cursor` for more.
-3. **Profile.** `get_my_account()`: handle, bio, followers, following, points.
-4. Chain ids in an `asset_key`: [references/chains.md](references/chains.md).
+3. **Perp orders.** `get_my_order_history(coin=<coin>, filled=true)` for "what happened to
+   my trade", "why did my stop fire", slippage or fees on Hyperliquid. `from` and `to` are
+   unix milliseconds; the default is the last 7 days.
+   - A stop or take profit: `trigger_px`, `placed_at_ms`, `triggered_at_ms`, `avg_px`, and
+     `trigger_slippage_bps` (positive is worse than the trigger). Without `filled=true`,
+     canceled and resting orders are listed too.
+   - The trigger fires on Hyperliquid's mark price. The mark at that moment is not
+     recorded: say it had reached `trigger_px`, and never give a figure for it.
+   - This is the user's side only. Another trader's fill just before the trigger does not
+     show that they caused it: give the times and say so.
+   - When `fills_complete` is false, ask again with a shorter window before giving totals.
+4. **Profile.** `get_my_account()`: handle, bio, followers, following, points.
+5. Chain ids in an `asset_key`: [references/chains.md](references/chains.md).
 
 The account is private to the user: show it to them, and never put balances, positions or
 wallet addresses into a post or a search unless they ask for exactly that.
