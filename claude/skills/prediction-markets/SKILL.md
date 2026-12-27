@@ -66,6 +66,13 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      columns.
    - Sports events carry live `game` state (`state.phase`): add one line for score and
      phase when present.
+   - **What is happening in the match** ("who is ahead", "why did it move", a live Dota 2
+     map): `get_prediction_match(key=<key>)`. Dota 2 gives each map's kills, net worth lead,
+     lane towers and heroes, about 1-2 minutes behind play: give the map clock and say how
+     old the figures are. If `one_team_matched` is true, name the `feed_name` you relied on.
+     Football gives lineups and the table; its `stats` and `incidents` usually fill after
+     full time, so never read empty ones as a quiet match. Other esports, tennis and US
+     sports have no play detail there: say so rather than guess.
 4. **Only when asked why it moved or who is behind it**, take the outcome's `condition_id`
    from step 2 and read one of two more tools, for that one market:
    - `get_prediction_book(condition_id=<id>, outcome=yes, depth=10)`: the best `depth`
