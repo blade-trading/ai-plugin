@@ -44,6 +44,9 @@ first string match.
      (`ticker` NVDA, with `funding_1h_pct`).
    - Funding over time: `get_perp_funding(coin=BTC-PERP)` (last 7 days of hourly rates in
      percent, with `mean_1h_pct`).
+   - The same coin elsewhere ("price on Binance", "funding on Bybit vs Hyperliquid"):
+     `get_cross_exchange(coin=BTC-PERP)` compares Hyperliquid with Binance, Bybit and OKX,
+     perp and spot, with `funding_1h_pct` per hour on each.
    - Liquidity and slippage ("is it liquid", "how much would move it 1%"):
      `get_perp_book(coin=BTC-PERP, depth=10)`, same ids as candles. Report `spread_bps`
      and `depth_usd`: per side, the USD resting within 0.1%, 0.5% and 1% of mid, about

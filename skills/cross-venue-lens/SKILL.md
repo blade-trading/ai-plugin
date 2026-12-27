@@ -49,6 +49,11 @@ ladder into a market-implied range around the perp mark.
 When the user asks why something moved: `get_perp_candles(coin=<COIN>, interval=1h)`
 (last 7 days) to find when the move happened and on what volume (`v`), and the
 `interval=1w` ladder read to show how the related odds shifted over the same hours.
+For which exchange drove it, or spot against perps, read
+`get_cross_exchange(coin=<COIN>, interval=1m, from=<start − 10 min>, to=<end + 10 min>)`
+(unix ms, at most 200 bars): compare each market's `window_volume_usd` and the bar where its
+`volume_usd` first jumps. Exchanges usually move inside the same minute: then say the order
+cannot be told from this data. Markets under `unavailable` were not read; name them.
 For a crypto coin, `get_news(coin=<COIN>, limit=5)` lists the last 24 h of headlines
 with their times: name one as a cause only when its `at` lines up with the move, and say
 it is a headline, not proof. Stocks and prediction markets have no news source: describe
