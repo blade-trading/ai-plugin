@@ -27,6 +27,11 @@ Goal: what one public address holds and how it has traded, without guessing who 
 3. **Venue positions, only when asked** about perps or predictions, and only for a `0x`
    address: `get_venue_wallet(venue=hyperliquid, address=<address>)` or
    `get_venue_wallet(venue=polymarket, address=<address>)`.
+   Asked how a Hyperliquid account has done, `get_venue_wallet_stats(addresses=[<address>])`:
+   profit, drawdown and net deposits by day, week, month and all time, open positions included.
+   Asked what it traded, its win rate or holding time,
+   `get_venue_wallet_history(address=<address>)`: say the span it covers (`from_ms` to `to_ms`),
+   often under a day for a busy account, and give wins and losses as counts.
 4. **Read the figures with care.**
    - Profit is realized only: a wallet can show a gain while sitting on large losses, or the
      other way round.
