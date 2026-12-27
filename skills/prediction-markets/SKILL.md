@@ -17,6 +17,14 @@ Goal: one event's outcomes as a clean probability table, with movement only when
      the top 10 outcomes with `price` (`max_outcomes`, 1-50, sets how many). A sports
      game's moneyline comes first; its `outcome_names` say whose `price` it is (YES side
      first: `["Bears","Bills"]` at 0.38 is the Bears at 38%).
+   - Named team or match: `discover(kind=prediction, q=<team or "A vs B">, limit=3)`. Every
+     word must match, in the title, team names, abbreviations or league. `text_match:
+     any_word` means nothing matched all of it: those rows share only part of the name, so
+     say you could not find the event instead of using one. Narrow with `tag` (a sport, e.g.
+     `dota-2`) or `team` (an id from a row's `team_ids`).
+   - Already over ("how did X end", past meetings of two teams): `search_settled_events(q=<A vs
+     B>, sort=newest)`. `winners` says what paid out; check `title` or `teams` first, and
+     read a row's `event_slug` with `get_prediction_event` for more.
    - Or `search_assets(q=<topic>)`: `markets[].event_slug` is a valid event key.
    - Several plausible events (e.g. this month's vs next month's meeting): pick the nearest
      unexpired `ends_at` the user's wording fits; mention the other in one line.
