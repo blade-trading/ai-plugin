@@ -23,8 +23,10 @@ Goal: one event's outcomes as a clean probability table, with movement only when
 2. **Read it.** `get_prediction_event(key=<event slug | event id | market slug | condition_id>, interval=1d)`.
    `interval` is a **look-back window** (`1h`, `6h`, `1d`, `1w`, `1m`, `max`), not a bar
    size. The server default is `1d` (5-minute buckets).
-   - Current odds only: `get_prediction_event(key=<key>, interval=1h)`
-     (1-minute buckets over one hour, the small read).
+   - Current odds only, or checking again on an event already read ("has anything
+     changed?"): `get_prediction_event(key=<key>, view=live)`. Prices, bid/ask, volume,
+     `closed` and game state, with no resolution rules and no `history`. For what settles
+     the market or how it moved, leave `view` out.
    - "How did it move" over a week: `get_prediction_event(key=<key>, interval=1w)`.
      One `1w` read (30-minute buckets) covers both horizons: current `price` minus the
      `history[].p` nearest 24h ago and 7d ago. Each charted `history` is at most 60

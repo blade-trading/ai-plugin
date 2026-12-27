@@ -26,7 +26,7 @@ ladder into a market-implied range around the perp mark.
      cannot be differenced into a distribution: describe them separately if used.
    - The nearest unexpired `ends_at` that matches the user's horizon ("this week" = the
      soonest expiry within 7 days).
-4. **Read the ladder.** `get_prediction_event(key=<slug>, interval=1h)`
+4. **Read the ladder.** `get_prediction_event(key=<slug>, view=live)`
    for a snapshot; `get_prediction_event(key=<slug>, interval=1w)` if the user asks how
    the odds moved. Leave `include_no_history` at its default (false): the NO series is
    always `1 - p` and only doubles the answer. Labels are strikes ("82,000", "$230"): strip `$` and `,` before
