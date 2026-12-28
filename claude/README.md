@@ -8,6 +8,19 @@ The plugin connects to the Syndicate MCP server at <https://gateway.syndicate.tr
 
 If you have a Syndicate account, you can sign in to ask about your own profile, portfolio and activity, and to publish a post, a reply or a new bio. You are asked to sign in the first time you ask for one of those, and nothing is published unless you ask for it. Reading your account and posting as you are separate permissions. Disconnect at any time in Syndicate's Settings.
 
+## What it can send or change
+
+Every other tool only reads. These four tools write, and only when you ask or agree:
+
+| Tool | What it does | Who sees it | Needs sign-in |
+| --- | --- | --- | --- |
+| create_post | Publishes a post on Syndicate under your name | Everyone | Yes |
+| reply_to_post | Publishes a reply to a Syndicate post under your name | Everyone | Yes |
+| update_bio | Replaces the bio on your Syndicate profile, or clears it | Everyone | Yes |
+| send_feedback | Sends a bug report or feature request about these tools to the Syndicate team, linked to your account if you are signed in | The Syndicate team | No |
+
+It has no tool that deletes a post, pays, trades, moves funds or changes who can access your account.
+
 ## Skills
 
 | Skill | What it does |
