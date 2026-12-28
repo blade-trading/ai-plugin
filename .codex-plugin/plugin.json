@@ -1,6 +1,6 @@
 {
   "name": "syndicate",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, daily briefs and public trader records. No account needed; sign in to Syndicate, if you like, to see your own portfolio and post.",
   "author": {
     "name": "Syndicate",
@@ -41,6 +41,8 @@
       "Read a public wallet's tokens and realized record",
       "Look up token, stock-token and perp prices",
       "Read Polymarket odds and how they moved",
+      "Look up a team's settled matches and pre-match odds",
+      "Compare a perp across Hyperliquid, Binance, Bybit and OKX",
       "Compare perp prices with prediction-market odds",
       "Browse top movers and market categories",
       "Read public trader records",
@@ -118,7 +120,7 @@
         "commerce_description": "This plugin does not sell products, process payments or place trades."
       },
       "publication": {
-        "release_notes": "0.5.0: optional sign-in. Everything that worked without an account still does. Users who sign in to Syndicate can also ask for their own profile, portfolio and activity, and publish a post, a reply or a new bio. New my-account skill. The plugin still cannot trade or move funds. Also new since 0.3, from 0.4.0: memecoins and spot tokens. Skills memecoin-scanner, token-check, pump-forensics and wallet-lookup use five read-only tools that need no account: screen_tokens, list_new_tokens, get_token_risk, get_token_top_traders and get_onchain_wallet. Sixteen skills in all."
+        "release_notes": "0.6.0: deeper prediction-market, perp and wallet answers. Prediction markets: search matches every word of a team or matchup, finished events can be found with who won, a team's or player's settled matches come with its pre-match odds, and live Dota 2 matches show kills, gold lead, towers and heroes. Refreshing an event returns current odds without its rules or price history, and answers give the age of their prices where it is known. Perps: compare a coin on Hyperliquid, Binance, Bybit and OKX. Wallets: a public Hyperliquid wallet's profit record and trading history. Signed in, users can also ask for their own Hyperliquid order history, such as why a stop fired. New send_feedback tool, with no account needed: it passes a bug report or request to the Syndicate team, only when the user asks or agrees. Skills updated: asset-lookup, cross-venue-lens, my-account, prediction-markets and wallet-lookup. Sixteen skills in all, as before. The plugin still cannot trade or move funds."
       }
     }
   }
