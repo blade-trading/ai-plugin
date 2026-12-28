@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "syndicate",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Syndicate market data in your assistant: memecoins and other spot tokens with their holders and risk flags, stock tokens, perps, Polymarket odds, daily briefs and public trader records. No account needed; sign in to Syndicate, if you like, to see your own portfolio. Four tools can send or change something, only when you ask or agree: publish a public post, publish a public reply, replace your public bio, and send feedback to the Syndicate team. It cannot delete posts, trade, pay or move funds.",
   "author": {
     "name": "Syndicate",
@@ -85,7 +85,7 @@
         "commerce_description": "This plugin does not sell products, process payments or place trades."
       },
       "publication": {
-        "release_notes": "0.6.1: the description now names every tool that can send or change something: posts, replies, bio edits and feedback to the Syndicate team. No tool or skill changed. From 0.6.0: deeper prediction-market, perp and wallet answers. Prediction markets: search matches every word of a team or matchup, finished events can be found with who won, a team's or player's settled matches come with its pre-match odds, and live Dota 2 matches show kills, gold lead, towers and heroes. Refreshing an event returns current odds without its rules or price history, and answers give the age of their prices where it is known. Perps: compare a coin on Hyperliquid, Binance, Bybit and OKX. Wallets: a public Hyperliquid wallet's profit record and trading history. Signed in, users can also ask for their own Hyperliquid order history, such as why a stop fired. New send_feedback tool, with no account needed: it passes a bug report or request to the Syndicate team, only when the user asks or agrees. Skills updated: asset-lookup, cross-venue-lens, my-account, prediction-markets and wallet-lookup. Sixteen skills in all, as before. The plugin still cannot trade or move funds."
+        "release_notes": "0.6.2: adds a link to the guide at syndicate.trade/mcp. No tool or skill changed. From 0.6.1: the description now names every tool that can send or change something: posts, replies, bio edits and feedback to the Syndicate team. From 0.6.0: deeper prediction-market, perp and wallet answers. Prediction markets: search matches every word of a team or matchup, finished events can be found with who won, a team's or player's settled matches come with its pre-match odds, and live Dota 2 matches show kills, gold lead, towers and heroes. Refreshing an event returns current odds without its rules or price history, and answers give the age of their prices where it is known. Perps: compare a coin on Hyperliquid, Binance, Bybit and OKX. Wallets: a public Hyperliquid wallet's profit record and trading history. Signed in, users can also ask for their own Hyperliquid order history, such as why a stop fired. New send_feedback tool, with no account needed: it passes a bug report or request to the Syndicate team, only when the user asks or agrees. Skills updated: asset-lookup, cross-venue-lens, my-account, prediction-markets and wallet-lookup. Sixteen skills in all, as before. The plugin still cannot trade or move funds."
       },
       "interface": {
         "displayName": "Syndicate",

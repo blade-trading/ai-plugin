@@ -44,6 +44,6 @@ It has no tool that deletes a post, pays, trades, moves funds or changes who can
 
 ## Support
 
-<https://syndicate.trade/support> · [Privacy](https://syndicate.trade/privacy) · [Terms](https://syndicate.trade/terms)
+[Guide](https://syndicate.trade/mcp) · <https://syndicate.trade/support> · [Privacy](https://syndicate.trade/privacy) · [Terms](https://syndicate.trade/terms)
 
 See [LICENSE](LICENSE): all rights reserved; no license is granted at this time.
