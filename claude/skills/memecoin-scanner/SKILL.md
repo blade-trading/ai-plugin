@@ -58,9 +58,9 @@ figure, so call the result "coins with that data", not "all coins".
 ## Brand-new launches
 
 `list_new_tokens(limit=20)`: launches from about the last 15 minutes. Add `chain` or
-`min_liquidity_usd` when the user names a chain or asks for a floor. It has no Solana launches:
-for Solana, or when no chain is named, also run
-`screen_tokens(chain=solana, sort=newest, max_age_hours=1, min_liquidity_usd=1000, limit=20)`.
+`min_liquidity_usd` when the user names a chain or asks for a floor. Solana launches join once
+they trade in an open pool with at least $5,000 of liquidity; a launchpad coin's `created_at`
+is when it graduated.
 
 - Open the answer with the warning, not under it: "These coins are minutes old. Most coins
   this new end up worthless, some cannot be sold at all, and most have not been
